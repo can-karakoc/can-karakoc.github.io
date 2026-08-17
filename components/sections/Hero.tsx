@@ -13,9 +13,9 @@ export function Hero() {
 
   React.useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      // Calculate drift relative to viewport center
+      // Calculate drift relative to sun position at bottom
       const centerX = window.innerWidth / 2;
-      const centerY = window.innerHeight * 0.6;
+      const centerY = window.innerHeight - 200; // 200px from bottom
 
       // Calculate drift (max 70px in any direction for more apparent movement)
       const deltaX = (e.clientX - centerX) / window.innerWidth;
@@ -34,13 +34,13 @@ export function Hero() {
       id="hero-section"
       className="relative -mt-[80px] overflow-hidden min-h-screen flex items-center"
     >
-      {/* Cursor-leaning sun (below center, ~60% down) */}
+      {/* Cursor-leaning sun (bottom of viewport with padding) */}
       <div
         className="absolute pointer-events-none"
         style={{
           left: '50%',
-          top: '60%',
-          transform: 'translate(-50%, -50%)',
+          bottom: '120px',
+          transform: 'translateX(-50%)',
         }}
       >
         <motion.div
@@ -93,27 +93,12 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* Content - arranged to avoid sun */}
-      <div className="max-w-[1160px] mx-auto px-6 w-full relative z-10 flex flex-col" style={{ minHeight: '100vh' }}>
-        {/* Top section - above sun */}
-        <div className="text-center pt-32 flex-shrink-0">
-          {/* Eyebrow */}
-          <motion.p
-            className="font-medium mb-4 tracking-wide uppercase text-sm"
-            style={{
-              color: 'var(--color-ink-mute)',
-              letterSpacing: '0.1em',
-            }}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-          >
-            Portfolio
-          </motion.p>
-
+      {/* Content - all above sun */}
+      <div className="max-w-[1160px] mx-auto px-6 w-full relative z-10 flex flex-col justify-center" style={{ minHeight: 'calc(100vh - 300px)' }}>
+        <div className="text-center">
           {/* Name - Large Display */}
           <motion.h1
-            className="font-extrabold"
+            className="font-extrabold mb-8"
             style={{
               fontSize: 'clamp(48px, 8vw, 96px)',
               letterSpacing: '-0.04em',
@@ -122,17 +107,11 @@ export function Hero() {
             }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
+            transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
           >
             Can Karakoç
           </motion.h1>
-        </div>
 
-        {/* Spacer for sun */}
-        <div className="flex-grow" />
-
-        {/* Bottom section - below sun */}
-        <div className="text-center pb-20 flex-shrink-0">
           {/* Positioning Line */}
           <motion.p
             className="font-medium leading-[1.4] mb-8 max-w-[800px] mx-auto"
@@ -143,7 +122,7 @@ export function Hero() {
             }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
           >
             Engineer and designer building where technology, design, and biology meet.
           </motion.p>
@@ -153,7 +132,7 @@ export function Hero() {
             className="flex items-center justify-center gap-3 flex-wrap"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+            transition={{ duration: 0.7, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
           >
             <span
               className="font-semibold text-lg"
