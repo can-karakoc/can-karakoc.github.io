@@ -106,12 +106,12 @@ export function Hero() {
             x: sunX,
           }}
         >
-          {/* Sun glow - wider, circular only */}
+          {/* Sun glow - smaller, circular only */}
           <div
             className="relative"
             style={{
-              width: 'min(800px, 90vw)',
-              height: 'min(800px, 90vw)',
+              width: 'min(500px, 80vw)',
+              height: 'min(500px, 80vw)',
             }}
           >
             {/* White/bright center core */}
