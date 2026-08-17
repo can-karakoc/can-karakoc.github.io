@@ -17,12 +17,12 @@ export function Hero() {
       const centerX = window.innerWidth / 2;
       const centerY = window.innerHeight * 0.6;
 
-      // Calculate drift (max 28px in any direction)
+      // Calculate drift (max 70px in any direction for more apparent movement)
       const deltaX = (e.clientX - centerX) / window.innerWidth;
       const deltaY = (e.clientY - centerY) / window.innerHeight;
 
-      mouseX.set(Math.max(-28, Math.min(28, deltaX * 56)));
-      mouseY.set(Math.max(-28, Math.min(28, deltaY * 56)));
+      mouseX.set(Math.max(-70, Math.min(70, deltaX * 140)));
+      mouseY.set(Math.max(-70, Math.min(70, deltaY * 140)));
     };
 
     window.addEventListener('mousemove', handleMouseMove);
