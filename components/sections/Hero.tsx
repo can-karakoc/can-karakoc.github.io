@@ -28,10 +28,10 @@ export function Hero() {
       className="relative flex flex-col"
       style={{ minHeight: '100vh', paddingTop: '80px', paddingBottom: '200px', overflow: 'hidden' }}
     >
-      {/* ROW 1: Content (grows to fill space above sun) - HIDDEN FOR DESIGN */}
+      {/* ROW 1: Content (grows to fill space above sun) */}
       <div className="flex-1 flex items-center justify-center min-h-0">
         <div className="max-w-[1160px] mx-auto px-6 w-full relative z-10">
-          <div className="text-center" style={{ opacity: 0 }}>
+          <div className="text-center">
             {/* Name - Large Display */}
             <motion.h1
               className="font-extrabold mb-8"
