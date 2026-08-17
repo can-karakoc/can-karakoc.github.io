@@ -35,17 +35,20 @@ export function Hero() {
       className="relative -mt-[80px] overflow-hidden min-h-screen flex items-center"
     >
       {/* Cursor-leaning sun (below center, ~60% down) */}
-      <motion.div
+      <div
         className="absolute pointer-events-none"
         style={{
           left: '50%',
           top: '60%',
-          x: sunX,
-          y: sunY,
-          translateX: '-50%',
-          translateY: '-50%',
+          transform: 'translate(-50%, -50%)',
         }}
       >
+        <motion.div
+          style={{
+            x: sunX,
+            y: sunY,
+          }}
+        >
         {/* Sun glow */}
         <div
           className="relative"
@@ -87,7 +90,8 @@ export function Hero() {
             }}
           />
         </div>
-      </motion.div>
+        </motion.div>
+      </div>
 
       {/* Content - arranged to avoid sun */}
       <div className="max-w-[1160px] mx-auto px-6 w-full relative z-10 flex flex-col" style={{ minHeight: '100vh' }}>
