@@ -70,7 +70,7 @@
   --font-plex: var(--font-plex), monospace;
 
   /* Active typography choices */
-  --font-display: var(--font-fraunces);
+  --font-display: var(--font-dm-sans);
   --font-body: var(--font-dm-sans);
 
   /* === BORDER RADIUS === */
