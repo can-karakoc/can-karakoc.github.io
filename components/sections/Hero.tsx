@@ -26,7 +26,7 @@ export function Hero() {
     <section
       id="hero-section"
       className="relative flex flex-col"
-      style={{ minHeight: '100vh', paddingTop: '80px', paddingBottom: '200px', overflow: 'hidden' }}
+      style={{ minHeight: '100vh', paddingTop: '80px', paddingBottom: '100px', overflow: 'hidden' }}
     >
       {/* ROW 1: Content (grows to fill space above sun) */}
       <div className="flex-1 flex items-center justify-center min-h-0">
@@ -99,7 +99,7 @@ export function Hero() {
       </div>
 
       {/* ROW 2: Sun (full height to contain sun) */}
-      <div className="relative flex items-center justify-center" style={{ minHeight: '600px', flexShrink: 0 }}>
+      <div className="relative flex items-center justify-center" style={{ minHeight: '400px', flexShrink: 0 }}>
         <motion.div
           className="pointer-events-none"
           style={{
