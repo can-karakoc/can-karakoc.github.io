@@ -29,9 +29,9 @@ export function Hero() {
       style={{ minHeight: '100vh', paddingTop: '80px', paddingBottom: '20px', overflow: 'hidden' }}
     >
       {/* ROW 1: Content (grows to fill space above sun) */}
-      <div className="flex-1 flex items-center justify-center min-h-0">
+      <div className="flex-1 flex items-center min-h-0">
         <div className="max-w-[1160px] mx-auto px-6 w-full relative z-10">
-          <div className="text-center">
+          <div>
             {/* Name - Large Display */}
             <motion.h1
               className="font-extrabold mb-8"
@@ -51,7 +51,7 @@ export function Hero() {
 
             {/* Positioning Line */}
             <motion.p
-              className="font-medium leading-[1.4] mb-8 max-w-[800px] mx-auto"
+              className="font-medium leading-[1.4] max-w-[800px]"
               style={{
                 fontFamily: 'var(--font-body)',
                 fontSize: 'clamp(20px, 2.5vw, 32px)',
@@ -64,36 +64,6 @@ export function Hero() {
             >
               Engineer and designer building where technology, design, and biology meet.
             </motion.p>
-
-            {/* Three-Pillar Triad */}
-            <motion.div
-              className="flex items-center justify-center gap-3 flex-wrap"
-              style={{ fontFamily: 'var(--font-body)' }}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
-            >
-              <span
-                className="font-semibold text-lg"
-                style={{ color: 'var(--color-teal)' }}
-              >
-                Technology
-              </span>
-              <span style={{ color: 'var(--color-ink-mute)' }}>·</span>
-              <span
-                className="font-semibold text-lg"
-                style={{ color: 'var(--color-mustard)' }}
-              >
-                Design
-              </span>
-              <span style={{ color: 'var(--color-ink-mute)' }}>·</span>
-              <span
-                className="font-semibold text-lg"
-                style={{ color: 'var(--color-sage)' }}
-              >
-                Biology
-              </span>
-            </motion.div>
           </div>
         </div>
       </div>
