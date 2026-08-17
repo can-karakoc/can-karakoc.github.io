@@ -24,13 +24,13 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Can's Portfolio",
-  description: "Product engineer building human-centered software. I research, design, and ship products end-to-end — frontend, backend, and ML.",
-  keywords: ["product engineer", "software engineer", "full-stack", "machine learning", "UC Berkeley"],
+  title: "Can Karakoç — Engineer · Designer · Biology",
+  description: "Engineer and designer working at the intersection of technology, design, and biology. I research, design, and ship products end-to-end — full-stack, data, and ML — with a growing focus on the biological sciences.",
+  keywords: ["computational biology", "bioinformatics", "product engineer", "software engineer", "full-stack", "machine learning", "AI", "product design", "UC Berkeley"],
   authors: [{ name: "Can Karakoç", url: "https://github.com/can-karakoc" }],
   openGraph: {
-    title: "Can's Portfolio",
-    description: "Product engineer building human-centered software",
+    title: "Can Karakoç — Engineer · Designer · Biology",
+    description: "Engineer and designer working at the intersection of technology, design, and biology",
     type: "website",
   },
   viewport: {

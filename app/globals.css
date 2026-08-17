@@ -1,57 +1,65 @@
 @import "tailwindcss";
 
-/* ===================== FRUTIGER AERO DESIGN TOKENS ===================== */
+/* ===================== SOLARPUNK DESIGN TOKENS ===================== */
 
 @theme inline {
   /* === COLORS === */
-  /* Ink / Text - Softer charcoal-based */
-  --color-ink: #494949;
-  --color-ink-muted: #6B7280;
 
-  /* Soft Blue - Primary calming blue */
-  --color-cobalt: #7CB9E8;
-  --color-cobalt-bright: #95B1EE;
-  --color-cobalt-deep: #6BA5D8;
-  --color-cobalt-darker: #364C84;
+  /* Three-Pillar Color System */
+  /* Technology → Teal | Design → Mustard/Sun | Biology → Sage/Green */
 
-  /* Powder Blue / Aqua - Lighter accent */
-  --color-aqua: #9DD5DC;
-  --color-aqua-light: #B8E5EA;
-  --color-aqua-mid: #7FC4CD;
-  --color-aqua-teal: #6BB2BC;
+  /* Greens / Biology */
+  --color-sage: #7FA06A;
+  --color-avocado: #5E8248;
+  --color-moss: #4C6B3E;
+  --color-fern: #6E9A5E;
 
-  /* Teal / Green - Muted natural tones */
-  --color-teal: #5C9A92;
-  --color-green: #6FAF85;
-  --color-green-bright: #8BC99F;
+  /* Teal / Technology */
+  --color-teal: #3E9E8F;
+  --color-teal-deep: #2C7669;
+  --color-teal-bright: #63C6B4;
 
-  /* Indigo (project accents) - Softer purple-blue */
-  --color-indigo: #95B1EE;
-  --color-indigo-purple: #A89FD9;
+  /* Sky / Water Accent */
+  --color-sky: #8FC5CE;
+  --color-sky-deep: #5FA0AC;
 
-  /* Light Green - Gentle lime replacement */
-  --color-lime: #E7F1A8;
+  /* Sun / Design (ACCENT ONLY - not a primary color) */
+  --color-sun: #FFD86B;
+  --color-mustard: #E3B24A;
+  --color-amber: #E8862E;
 
-  /* Pink - Softer rose */
-  --color-pink: #E8A5BB;
+  /* Warm Neutrals / Ground */
+  --color-cream: #F4F4E4;
+  --color-cream-2: #EAEED6;
+  --color-sand: #DDE3C6;
 
-  /* Surface Gradients - Warm off-white base */
-  --color-surface-white: #F9F7F3;
-  --color-surface-sky: #F5F9FC;
-  --color-surface-blue: #EDF4F8;
-  --color-surface-projects: #F0F2F5;
+  /* Ink / Text */
+  --color-ink: #2C352A;
+  --color-ink-soft: #4A5745;
+  --color-ink-mute: #79876F;
 
-  /* Browser Frame Darks - Softer charcoal */
-  --color-frame-dark: #3A4556;
-  --color-frame-darker: #2D3340;
-  --color-frame-chrome: #4A5568;
-  --color-frame-chrome-dark: #353D4A;
+  /* Legacy aliases for gradual migration */
+  --color-cobalt: var(--color-teal);
+  --color-aqua: var(--color-sky);
+  --color-green: var(--color-sage);
 
-  /* Glass Surfaces - Warm off-white tint */
-  --color-glass-55: rgba(249, 247, 243, 0.55);
-  --color-glass-60: rgba(249, 247, 243, 0.6);
-  --color-glass-70: rgba(249, 247, 243, 0.7);
-  --color-glass-border: rgba(249, 247, 243, 0.9);
+  /* Surface Gradients - Warm natural base */
+  --color-surface-white: #F4F4E4;
+  --color-surface-sky: #EAF2F4;
+  --color-surface-blue: #E5F0F0;
+  --color-surface-projects: #EAEED6;
+
+  /* Browser Frame Darks - Natural charcoal */
+  --color-frame-dark: #3A4238;
+  --color-frame-darker: #2C352A;
+  --color-frame-chrome: #4A5745;
+  --color-frame-chrome-dark: #35403A;
+
+  /* Glass Surfaces - Warm cream tint */
+  --color-glass-55: rgba(244, 244, 228, 0.55);
+  --color-glass-60: rgba(244, 244, 228, 0.6);
+  --color-glass-70: rgba(244, 244, 228, 0.7);
+  --color-glass-border: rgba(244, 244, 228, 0.9);
 
   /* === TYPOGRAPHY === */
   /* Fonts are loaded in layout.tsx */
