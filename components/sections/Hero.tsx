@@ -130,6 +130,16 @@ export function Hero() {
                 filter: 'blur(40px)',
               }}
             />
+
+            {/* Subtle border edge - more defined */}
+            <div
+              className="absolute inset-0"
+              style={{
+                background: 'radial-gradient(circle at center, transparent 45%, rgba(232, 134, 46, 0.25) 48%, transparent 52%)',
+                filter: 'blur(8px)',
+                opacity: 0.5,
+              }}
+            />
           </div>
         </motion.div>
       </div>
