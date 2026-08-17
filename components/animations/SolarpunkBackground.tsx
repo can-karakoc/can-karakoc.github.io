@@ -19,7 +19,7 @@ export function SolarpunkBackground() {
           }}
         />
 
-        {/* Soft grid overlay - very subtle */}
+        {/* Soft grid overlay - fades out around sun */}
         <div
           className="absolute inset-0"
           style={{
@@ -28,6 +28,8 @@ export function SolarpunkBackground() {
               linear-gradient(90deg, rgba(44, 53, 42, 0.04) 1px, transparent 1px)
             `,
             backgroundSize: '46px 46px',
+            maskImage: 'radial-gradient(ellipse 600px 500px at 50% 70%, transparent 0%, black 50%, black 100%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 600px 500px at 50% 70%, transparent 0%, black 50%, black 100%)',
           }}
         />
 
