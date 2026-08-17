@@ -131,13 +131,21 @@ export function Hero() {
               }}
             />
 
-            {/* Subtle border edge - more defined */}
-            <div
+            {/* Subtle border edge - more defined, pulsing */}
+            <motion.div
               className="absolute inset-0"
+              animate={{
+                scale: [1, 1.08, 1],
+                opacity: [0.5, 0.3, 0.5],
+              }}
+              transition={{
+                duration: 3.5,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
               style={{
                 background: 'radial-gradient(circle at center, transparent 45%, rgba(232, 134, 46, 0.25) 48%, transparent 52%)',
                 filter: 'blur(8px)',
-                opacity: 0.5,
               }}
             />
           </div>
