@@ -1,4 +1,4 @@
-import { AuroraBackground } from '@/components/animations';
+import { SolarpunkBackground } from '@/components/animations/SolarpunkBackground';
 import {
   Navigation,
   Hero,
@@ -12,7 +12,7 @@ import { LocationIndicator } from '@/components/ui/LocationIndicator';
 export default function Home() {
   return (
     <>
-      <AuroraBackground />
+      <SolarpunkBackground />
       <PageTransition>
         <div className="relative z-10">
           <Navigation />
