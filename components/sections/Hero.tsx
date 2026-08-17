@@ -143,21 +143,21 @@ export function Hero() {
               }}
             />
 
-            {/* Pulsing wave animation */}
+            {/* Pulsing wave animation - pronounced breathing */}
             <motion.div
               className="absolute inset-0"
               animate={{
-                scale: [1, 1.15, 1],
-                opacity: [0.4, 0.2, 0.4],
+                scale: [1, 1.4, 1],
+                opacity: [0.6, 0.1, 0.6],
               }}
               transition={{
-                duration: 4,
+                duration: 3.5,
                 repeat: Infinity,
                 ease: 'easeInOut',
               }}
               style={{
-                background: 'radial-gradient(circle at center, rgba(255, 216, 107, 0.3) 0%, rgba(232, 134, 46, 0.2) 40%, transparent 65%)',
-                filter: 'blur(30px)',
+                background: 'radial-gradient(circle at center, rgba(255, 216, 107, 0.4) 0%, rgba(232, 134, 46, 0.3) 40%, transparent 65%)',
+                filter: 'blur(40px)',
               }}
             />
           </div>
