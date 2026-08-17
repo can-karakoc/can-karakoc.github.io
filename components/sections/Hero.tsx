@@ -31,11 +31,11 @@ export function Hero() {
   return (
     <section
       id="hero-section"
-      className="relative -mt-[80px] overflow-hidden flex flex-col"
-      style={{ height: '100vh' }}
+      className="relative overflow-hidden flex flex-col"
+      style={{ minHeight: '100vh', paddingTop: '80px' }}
     >
-      {/* ROW 1: Content (Top 60% of viewport) */}
-      <div className="flex-1 flex items-center justify-center">
+      {/* ROW 1: Content (grows to fill space above sun) */}
+      <div className="flex-1 flex items-center justify-center min-h-0">
         <div className="max-w-[1160px] mx-auto px-6 w-full relative z-10">
           <div className="text-center">
             {/* Name - Large Display */}
@@ -104,8 +104,8 @@ export function Hero() {
         </div>
       </div>
 
-      {/* ROW 2: Sun (Bottom 40% of viewport) */}
-      <div className="relative flex items-center justify-center" style={{ height: '40vh' }}>
+      {/* ROW 2: Sun (fixed height at bottom, allows overflow) */}
+      <div className="relative flex items-start justify-center overflow-visible" style={{ height: '300px', flexShrink: 0 }}>
         <motion.div
           className="pointer-events-none"
           style={{
@@ -113,12 +113,12 @@ export function Hero() {
             y: sunY,
           }}
         >
-          {/* Sun glow - larger with multiple hues */}
+          {/* Sun glow - responsive size */}
           <div
             className="relative"
             style={{
-              width: 600,
-              height: 600,
+              width: 'min(600px, 90vw)',
+              height: 'min(600px, 90vw)',
             }}
           >
             {/* White/bright center core */}
