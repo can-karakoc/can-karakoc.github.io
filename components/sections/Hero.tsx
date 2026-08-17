@@ -46,15 +46,15 @@ export function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
             >
-              Can Karakoç
+              Hello, I'm Can
             </motion.h1>
 
             {/* Positioning Line */}
             <motion.p
-              className="font-medium leading-[1.4] max-w-[800px]"
+              className="font-medium leading-[1.4] max-w-[700px]"
               style={{
                 fontFamily: 'var(--font-body)',
-                fontSize: 'clamp(20px, 2.5vw, 32px)',
+                fontSize: 'clamp(16px, 2vw, 24px)',
                 letterSpacing: '-0.015em',
                 color: 'var(--color-ink-soft)',
               }}
