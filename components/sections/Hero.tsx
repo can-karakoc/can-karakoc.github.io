@@ -15,7 +15,7 @@ export function Hero() {
     const handleMouseMove = (e: MouseEvent) => {
       // Calculate drift relative to sun position at bottom
       const centerX = window.innerWidth / 2;
-      const centerY = window.innerHeight + 100; // Below viewport
+      const centerY = window.innerHeight - 240; // Sun position from bottom
 
       // Calculate drift (max 70px in any direction for more apparent movement)
       const deltaX = (e.clientX - centerX) / window.innerWidth;
@@ -34,12 +34,12 @@ export function Hero() {
       id="hero-section"
       className="relative -mt-[80px] overflow-hidden min-h-screen flex items-center"
     >
-      {/* Cursor-leaning sun (at bottom edge, mostly below viewport) */}
+      {/* Cursor-leaning sun (fully visible at bottom) */}
       <div
         className="absolute pointer-events-none"
         style={{
           left: '50%',
-          bottom: '-100px',
+          bottom: '40px',
           transform: 'translateX(-50%)',
         }}
       >
@@ -94,8 +94,8 @@ export function Hero() {
       </div>
 
       {/* Content - all above sun */}
-      <div className="max-w-[1160px] mx-auto px-6 w-full relative z-10 flex flex-col justify-center" style={{ minHeight: '100vh' }}>
-        <div className="text-center">
+      <div className="max-w-[1160px] mx-auto px-6 w-full relative z-10 flex flex-col" style={{ minHeight: '100vh', paddingTop: '15vh' }}>
+        <div className="text-center" style={{ marginBottom: '300px' }}>
           {/* Name - Large Display */}
           <motion.h1
             className="font-extrabold mb-8"
