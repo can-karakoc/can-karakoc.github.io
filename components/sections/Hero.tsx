@@ -5,26 +5,22 @@ import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 export function Hero() {
   const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
 
-  // Smooth cursor following
+  // Smooth cursor following (X-axis only)
   const sunX = useSpring(mouseX, { stiffness: 50, damping: 20 });
-  const sunY = useSpring(mouseY, { stiffness: 50, damping: 20 });
 
   React.useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       // Calculate drift relative to viewport center (X-axis only)
       const centerX = window.innerWidth / 2;
-
       const deltaX = (e.clientX - centerX) / window.innerWidth;
 
       mouseX.set(Math.max(-70, Math.min(70, deltaX * 140)));
-      mouseY.set(0); // Lock Y-axis movement
     };
 
     window.addEventListener('mousemove', handleMouseMove);
     return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, [mouseX, mouseY]);
+  }, [mouseX]);
 
   return (
     <section
@@ -108,7 +104,6 @@ export function Hero() {
           className="pointer-events-none"
           style={{
             x: sunX,
-            y: sunY,
           }}
         >
           {/* Sun glow - wider, circular only */}
