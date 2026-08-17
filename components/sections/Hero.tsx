@@ -138,13 +138,13 @@ export function Hero() {
               }}
             />
 
-            {/* Pink/green outer edges */}
+            {/* Pink/green outer edges - enhanced */}
             <div
               className="absolute inset-0"
               style={{
-                background: 'radial-gradient(circle at center, transparent 30%, rgba(232, 165, 187, 0.3) 45%, rgba(126, 160, 106, 0.2) 60%, transparent 75%)',
-                filter: 'blur(60px)',
-                opacity: 0.6,
+                background: 'radial-gradient(circle at center, transparent 25%, rgba(232, 165, 187, 0.5) 40%, rgba(126, 160, 106, 0.4) 55%, rgba(94, 130, 72, 0.3) 70%, transparent 80%)',
+                filter: 'blur(70px)',
+                opacity: 0.8,
               }}
             />
 
