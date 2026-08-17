@@ -15,7 +15,7 @@ export function Hero() {
     const handleMouseMove = (e: MouseEvent) => {
       // Calculate drift relative to sun position at bottom
       const centerX = window.innerWidth / 2;
-      const centerY = window.innerHeight - 200; // 200px from bottom
+      const centerY = window.innerHeight + 100; // Below viewport
 
       // Calculate drift (max 70px in any direction for more apparent movement)
       const deltaX = (e.clientX - centerX) / window.innerWidth;
@@ -34,12 +34,12 @@ export function Hero() {
       id="hero-section"
       className="relative -mt-[80px] overflow-hidden min-h-screen flex items-center"
     >
-      {/* Cursor-leaning sun (bottom of viewport with padding) */}
+      {/* Cursor-leaning sun (at bottom edge, mostly below viewport) */}
       <div
         className="absolute pointer-events-none"
         style={{
           left: '50%',
-          bottom: '120px',
+          bottom: '-100px',
           transform: 'translateX(-50%)',
         }}
       >
@@ -94,12 +94,13 @@ export function Hero() {
       </div>
 
       {/* Content - all above sun */}
-      <div className="max-w-[1160px] mx-auto px-6 w-full relative z-10 flex flex-col justify-center" style={{ minHeight: 'calc(100vh - 300px)' }}>
+      <div className="max-w-[1160px] mx-auto px-6 w-full relative z-10 flex flex-col justify-center" style={{ minHeight: '100vh' }}>
         <div className="text-center">
           {/* Name - Large Display */}
           <motion.h1
             className="font-extrabold mb-8"
             style={{
+              fontFamily: 'var(--font-display)',
               fontSize: 'clamp(48px, 8vw, 96px)',
               letterSpacing: '-0.04em',
               color: 'var(--color-ink)',
@@ -116,6 +117,7 @@ export function Hero() {
           <motion.p
             className="font-medium leading-[1.4] mb-8 max-w-[800px] mx-auto"
             style={{
+              fontFamily: 'var(--font-body)',
               fontSize: 'clamp(20px, 2.5vw, 32px)',
               letterSpacing: '-0.015em',
               color: 'var(--color-ink-soft)',
@@ -130,6 +132,7 @@ export function Hero() {
           {/* Three-Pillar Triad */}
           <motion.div
             className="flex items-center justify-center gap-3 flex-wrap"
+            style={{ fontFamily: 'var(--font-body)' }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}

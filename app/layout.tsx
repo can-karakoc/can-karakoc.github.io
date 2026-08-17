@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, IBM_Plex_Mono, Fraunces, DM_Sans, Cabin } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import "@/css/safari-optimizations.css";
@@ -8,6 +8,28 @@ import { LocationIndicator } from "@/components/ui/LocationIndicator";
 import { SpotifyNowPlaying } from "@/components/ui/SpotifyNowPlaying";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-TTWS5D5KRN";
+
+// Typography options to experiment with
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  weight: ["400", "600", "700", "900"],
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const cabin = Cabin({
+  variable: "--font-cabin",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -51,7 +73,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${plexMono.variable}`}
+      className={`${fraunces.variable} ${dmSans.variable} ${cabin.variable} ${jakarta.variable} ${plexMono.variable}`}
     >
       <body suppressHydrationWarning>
         <SmoothScrollProvider>{children}</SmoothScrollProvider>

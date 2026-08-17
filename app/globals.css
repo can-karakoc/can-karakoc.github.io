@@ -63,8 +63,15 @@
 
   /* === TYPOGRAPHY === */
   /* Fonts are loaded in layout.tsx */
-  --font-jakarta: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-plex: 'IBM Plex Mono', monospace;
+  --font-fraunces: var(--font-fraunces), serif;
+  --font-dm-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-cabin: var(--font-cabin), system-ui, sans-serif;
+  --font-jakarta: var(--font-jakarta), system-ui, sans-serif;
+  --font-plex: var(--font-plex), monospace;
+
+  /* Active typography choices */
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-dm-sans);
 
   /* === BORDER RADIUS === */
   --radius-pill: 100px;
