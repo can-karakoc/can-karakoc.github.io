@@ -143,12 +143,12 @@ export function Hero() {
               }}
             />
 
-            {/* Pulsing wave animation - pronounced breathing */}
+            {/* Pulsing wave animation - moderate breathing */}
             <motion.div
               className="absolute inset-0"
               animate={{
-                scale: [1, 1.4, 1],
-                opacity: [0.6, 0.1, 0.6],
+                scale: [1, 1.25, 1],
+                opacity: [0.6, 0.15, 0.6],
               }}
               transition={{
                 duration: 3.5,
