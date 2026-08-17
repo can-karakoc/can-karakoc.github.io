@@ -113,9 +113,9 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* Content - positioned in upper portion */}
-      <div className="max-w-[1160px] mx-auto px-6 w-full relative z-10">
-        <div className="text-center" style={{ paddingTop: '20vh' }}>
+      {/* Content - positioned in upper half, well above sun */}
+      <div className="max-w-[1160px] mx-auto px-6 w-full relative z-10 flex items-center" style={{ height: '55vh' }}>
+        <div className="text-center w-full">
           {/* Name - Large Display */}
           <motion.h1
             className="font-extrabold mb-8"
