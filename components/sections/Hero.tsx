@@ -13,15 +13,13 @@ export function Hero() {
 
   React.useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      // Calculate drift relative to viewport center
+      // Calculate drift relative to viewport center (X-axis only)
       const centerX = window.innerWidth / 2;
-      const centerY = window.innerHeight * 0.75; // Sun is in bottom quarter
 
       const deltaX = (e.clientX - centerX) / window.innerWidth;
-      const deltaY = (e.clientY - centerY) / window.innerHeight;
 
       mouseX.set(Math.max(-70, Math.min(70, deltaX * 140)));
-      mouseY.set(Math.max(-70, Math.min(70, deltaY * 140)));
+      mouseY.set(0); // Lock Y-axis movement
     };
 
     window.addEventListener('mousemove', handleMouseMove);
@@ -31,8 +29,8 @@ export function Hero() {
   return (
     <section
       id="hero-section"
-      className="relative overflow-hidden flex flex-col"
-      style={{ minHeight: '100vh', paddingTop: '80px' }}
+      className="relative overflow-x-hidden flex flex-col"
+      style={{ minHeight: '100vh', paddingTop: '80px', marginBottom: '200px' }}
     >
       {/* ROW 1: Content (grows to fill space above sun) */}
       <div className="flex-1 flex items-center justify-center min-h-0">
@@ -113,12 +111,12 @@ export function Hero() {
             y: sunY,
           }}
         >
-          {/* Sun glow - responsive size, circular only */}
+          {/* Sun glow - wider, circular only */}
           <div
             className="relative"
             style={{
-              width: 'min(600px, 90vw)',
-              height: 'min(600px, 90vw)',
+              width: 'min(800px, 90vw)',
+              height: 'min(800px, 90vw)',
             }}
           >
             {/* White/bright center core */}
