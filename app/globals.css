@@ -111,6 +111,7 @@
   --animate-rise: rise 8s ease-in-out infinite;
   --animate-glint: glint 2s ease-in-out infinite;
   --animate-sheen: sheen 3s ease-in-out infinite;
+  --animate-grain: grain 8s steps(10) infinite;
 
   /* CTA flowing gradient */
   --animate-ctaflow: ctaflow 6s ease-in-out infinite;
