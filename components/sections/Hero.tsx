@@ -113,7 +113,7 @@ export function Hero() {
             y: sunY,
           }}
         >
-          {/* Sun glow - responsive size */}
+          {/* Sun glow - responsive size, circular only */}
           <div
             className="relative"
             style={{
@@ -150,26 +150,21 @@ export function Hero() {
               }}
             />
 
-            {/* Rotating sun rays */}
+            {/* Pulsing wave animation */}
             <motion.div
               className="absolute inset-0"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
+              animate={{
+                scale: [1, 1.15, 1],
+                opacity: [0.4, 0.2, 0.4],
+              }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
               style={{
-                background: `conic-gradient(
-                  from 0deg,
-                  transparent 0deg,
-                  rgba(255, 216, 107, 0.2) 10deg,
-                  transparent 20deg,
-                  rgba(255, 216, 107, 0.2) 30deg,
-                  transparent 40deg,
-                  rgba(255, 216, 107, 0.2) 50deg,
-                  transparent 60deg,
-                  rgba(255, 216, 107, 0.2) 70deg,
-                  transparent 80deg
-                )`,
-                maskImage: 'radial-gradient(circle at center, transparent 30%, black 50%, transparent 75%)',
-                WebkitMaskImage: 'radial-gradient(circle at center, transparent 30%, black 50%, transparent 75%)',
+                background: 'radial-gradient(circle at center, rgba(255, 216, 107, 0.3) 0%, rgba(232, 134, 46, 0.2) 40%, transparent 65%)',
+                filter: 'blur(30px)',
               }}
             />
           </div>
