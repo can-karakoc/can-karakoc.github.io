@@ -29,15 +29,15 @@ export function Hero() {
       style={{ minHeight: '100vh', paddingTop: '80px', paddingBottom: '20px', overflow: 'hidden' }}
     >
       {/* ROW 1: Content (grows to fill space above sun) */}
-      <div className="flex-1 flex items-center min-h-0">
+      <div className="flex-1 flex items-center justify-center min-h-0">
         <div className="max-w-[1160px] mx-auto px-6 w-full relative z-10">
-          <div>
+          <div className="text-center">
             {/* Name - Large Display */}
             <motion.h1
               className="font-extrabold mb-8"
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(48px, 8vw, 96px)',
+                fontSize: 'clamp(36px, 6vw, 64px)',
                 letterSpacing: '-0.04em',
                 color: 'var(--color-ink)',
                 lineHeight: 1.05,
@@ -51,7 +51,7 @@ export function Hero() {
 
             {/* Positioning Line */}
             <motion.p
-              className="font-medium leading-[1.4] max-w-[700px]"
+              className="font-medium leading-[1.4] max-w-[700px] mx-auto"
               style={{
                 fontFamily: 'var(--font-body)',
                 fontSize: 'clamp(16px, 2vw, 24px)',
