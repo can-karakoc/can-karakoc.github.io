@@ -13,15 +13,13 @@ export function Hero() {
 
   React.useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      const rect = document.getElementById('hero-section')?.getBoundingClientRect();
-      if (!rect) return;
-
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height * 0.6; // 60% down
+      // Calculate drift relative to viewport center
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight * 0.6;
 
       // Calculate drift (max 28px in any direction)
-      const deltaX = (e.clientX - centerX) / rect.width;
-      const deltaY = (e.clientY - centerY) / rect.height;
+      const deltaX = (e.clientX - centerX) / window.innerWidth;
+      const deltaY = (e.clientY - centerY) / window.innerHeight;
 
       mouseX.set(Math.max(-28, Math.min(28, deltaX * 56)));
       mouseY.set(Math.max(-28, Math.min(28, deltaY * 56)));
@@ -91,9 +89,10 @@ export function Hero() {
         </div>
       </motion.div>
 
-      {/* Content */}
-      <div className="max-w-[1160px] mx-auto px-6 w-full relative z-10">
-        <div className="text-center">
+      {/* Content - arranged to avoid sun */}
+      <div className="max-w-[1160px] mx-auto px-6 w-full relative z-10 flex flex-col" style={{ minHeight: '100vh' }}>
+        {/* Top section - above sun */}
+        <div className="text-center pt-32 flex-shrink-0">
           {/* Eyebrow */}
           <motion.p
             className="font-medium mb-4 tracking-wide uppercase text-sm"
@@ -110,7 +109,7 @@ export function Hero() {
 
           {/* Name - Large Display */}
           <motion.h1
-            className="font-extrabold mb-6"
+            className="font-extrabold"
             style={{
               fontSize: 'clamp(48px, 8vw, 96px)',
               letterSpacing: '-0.04em',
@@ -123,7 +122,13 @@ export function Hero() {
           >
             Can Karakoç
           </motion.h1>
+        </div>
 
+        {/* Spacer for sun */}
+        <div className="flex-grow" />
+
+        {/* Bottom section - below sun */}
+        <div className="text-center pb-20 flex-shrink-0">
           {/* Positioning Line */}
           <motion.p
             className="font-medium leading-[1.4] mb-8 max-w-[800px] mx-auto"

@@ -1,55 +1,8 @@
 'use client';
 
 import React from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
 export function SolarpunkBackground() {
-  const [scrollPulses, setScrollPulses] = React.useState<Array<{ id: number; x: number; y: number }>>([]);
-  const pulseIdRef = React.useRef(0);
-
-  // Track scroll to trigger pulses
-  React.useEffect(() => {
-    let lastScrollY = window.scrollY;
-    let timeout: NodeJS.Timeout;
-
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const scrollDelta = Math.abs(currentScrollY - lastScrollY);
-
-      // Only trigger pulse if scroll delta is significant enough
-      if (scrollDelta > 30) {
-        // Get viewport center
-        const centerX = window.innerWidth / 2;
-        const centerY = window.innerHeight / 2;
-
-        const newPulse = {
-          id: pulseIdRef.current++,
-          x: centerX,
-          y: centerY,
-        };
-
-        setScrollPulses(prev => [...prev, newPulse]);
-
-        // Remove pulse after animation completes
-        setTimeout(() => {
-          setScrollPulses(prev => prev.filter(p => p.id !== newPulse.id));
-        }, 1200);
-
-        lastScrollY = currentScrollY;
-      }
-
-      clearTimeout(timeout);
-      timeout = setTimeout(() => {
-        lastScrollY = currentScrollY;
-      }, 100);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      clearTimeout(timeout);
-    };
-  }, []);
 
   return (
     <>
@@ -66,13 +19,13 @@ export function SolarpunkBackground() {
           }}
         />
 
-        {/* Soft grid overlay - matching current scale */}
+        {/* Soft grid overlay - very subtle */}
         <div
           className="absolute inset-0"
           style={{
             backgroundImage: `
-              linear-gradient(rgba(74, 87, 69, 0.09) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(74, 87, 69, 0.09) 1px, transparent 1px)
+              linear-gradient(rgba(44, 53, 42, 0.04) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(44, 53, 42, 0.04) 1px, transparent 1px)
             `,
             backgroundSize: '46px 46px',
           }}
@@ -88,25 +41,6 @@ export function SolarpunkBackground() {
           }}
         />
 
-        {/* Scroll pulses */}
-        {scrollPulses.map(pulse => (
-          <motion.div
-            key={pulse.id}
-            className="absolute rounded-full pointer-events-none"
-            style={{
-              left: pulse.x,
-              top: pulse.y,
-              width: 40,
-              height: 40,
-              x: '-50%',
-              y: '-50%',
-              border: '2px solid rgba(62, 158, 143, 0.4)',
-            }}
-            initial={{ scale: 0, opacity: 0.6 }}
-            animate={{ scale: 20, opacity: 0 }}
-            transition={{ duration: 1.2, ease: 'easeOut' }}
-          />
-        ))}
       </div>
     </>
   );
