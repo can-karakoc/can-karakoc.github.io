@@ -34,17 +34,9 @@ export function Navigation() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="sticky top-4 z-[100] px-6 flex justify-center">
+    <div className="absolute top-0 left-0 right-0 z-[100] px-6 flex justify-center pt-4">
       <nav
-        className="relative w-full max-w-[1160px] flex items-center justify-between px-6 sm:px-8 py-2.5 rounded-[var(--radius-pill)] overflow-hidden"
-        style={{
-          background: 'rgba(255, 255, 255, 0.45)',
-          backdropFilter: 'blur(16px) saturate(1.5) brightness(1.03)',
-          WebkitBackdropFilter: 'blur(16px) saturate(1.5) brightness(1.03)',
-          border: '1px solid rgba(255,255,255,0.7)',
-          boxShadow:
-            '0 12px 30px -16px rgba(23,70,184,0.4), inset 0 1px 0 rgba(255,255,255,0.9)',
-        }}
+        className="relative w-full max-w-[1160px] flex items-center justify-between px-6 sm:px-8 py-2.5"
       >
         {/* Logo */}
         <a href="/" className="flex items-center gap-3 no-underline">

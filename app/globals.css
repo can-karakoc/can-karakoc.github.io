@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* ===================== SMOOTH SCROLL (Native) ===================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 /* ===================== SOLARPUNK DESIGN TOKENS ===================== */
 
 @theme inline {
@@ -27,6 +40,7 @@
   --color-sun: #FFD86B;
   --color-mustard: #E3B24A;
   --color-amber: #E8862E;
+  --color-terra: #C25B34;
 
   /* Warm Neutrals / Ground */
   --color-cream: #F4F4E4;
@@ -37,6 +51,13 @@
   --color-ink: #2C352A;
   --color-ink-soft: #4A5745;
   --color-ink-mute: #79876F;
+
+  /* Terminal Theme */
+  --color-term-bg: #20281E;
+  --color-term-bg2: #1A2119;
+  --color-term-text: #D8E3D0;
+  --color-term-dim: #7E9077;
+  --color-term-line: #324029;
 
   /* Legacy aliases for gradual migration */
   --color-cobalt: var(--color-teal);

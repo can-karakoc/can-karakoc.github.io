@@ -5,10 +5,10 @@ import Lenis from 'lenis';
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    // Initialize Lenis
+    // Initialize Lenis - faster/snappier than original
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      duration: 0.9, // Faster than original (was 1.2)
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Original smooth easing
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
