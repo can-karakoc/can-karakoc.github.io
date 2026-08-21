@@ -74,6 +74,19 @@ const projects: Project[] = [
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const router = useRouter();
 
+  // Create darker shade for metric text (reduce lightness by ~30%)
+  const getDarkerShade = (color: string): string => {
+    const colorMap: Record<string, string> = {
+      '#63C6B4': '#3A9485', // teal-bright → darker teal
+      '#FFD86B': '#D4B84C', // sun → darker gold
+      '#7FA06A': '#5C7A4A', // sage → darker sage
+      '#E3B24A': '#B88F2E', // mustard → darker mustard
+      '#3E9E8F': '#2B7268', // teal → darker teal
+      '#E8862E': '#B86A1E', // amber → darker amber
+    };
+    return colorMap[color] || color;
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.96 }}
@@ -81,15 +94,21 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       viewport={{ once: true, margin: '-10%' }}
       transition={{ duration: 0.4, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
       onClick={() => router.push(project.href)}
-      className="group cursor-pointer"
+      className="cursor-pointer"
+      style={{ position: 'relative' }}
     >
-      <div
-        className="relative p-5 h-full flex flex-col justify-between transition-transform duration-200 active:scale-[0.98]"
+      <motion.div
+        className="relative p-5 h-full flex flex-col justify-between border-[3px] border-black"
         style={{
-          background: '#FFFFFF',
-          border: '3px solid #000000',
-          boxShadow: '6px 6px 0 0 #000000',
+          background: project.color,
+          boxShadow: '10px 10px 0 0 #000000',
         }}
+        whileHover={{
+          x: 8,
+          y: 8,
+          boxShadow: '2px 2px 0 0 #000000',
+        }}
+        transition={{ duration: 0.15, ease: 'easeOut' }}
       >
         {/* Year badge */}
         <div
@@ -123,14 +142,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <div
             className="mb-4 pb-3"
             style={{
-              borderBottom: `2px solid ${project.color}`,
+              borderBottom: `2px solid #000000`,
             }}
           >
             <div
               className="text-[13px] font-bold"
               style={{
                 fontFamily: 'var(--font-plex)',
-                color: project.color,
+                color: getDarkerShade(project.color),
               }}
             >
               {project.metric}
@@ -155,12 +174,15 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         </div>
 
         {/* Arrow indicator */}
-        <div
-          className="self-end transition-transform duration-200 group-hover:translate-x-1"
+        <motion.div
+          className="self-end"
+          whileHover={{ rotate: -45 }}
+          transition={{ duration: 0.2 }}
           style={{
-            width: '28px',
-            height: '28px',
-            background: project.color,
+            width: '32px',
+            height: '32px',
+            borderRadius: '50%',
+            background: '#000000',
             border: '2px solid #000000',
             display: 'flex',
             alignItems: 'center',
@@ -168,28 +190,34 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           }}
         >
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-            <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="#000000" strokeWidth="2" strokeLinecap="square" />
+            <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="square" />
           </svg>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </motion.div>
   );
 }
 
 export function Projects() {
   return (
-    <section id="work" className="relative py-24 scroll-mt-28">
-      <div className="max-w-[1200px] mx-auto px-6">
+    <section
+      id="work"
+      className="relative pt-12 pb-16 scroll-mt-28"
+      style={{
+        background: '#FEFDEB',
+      }}
+    >
+      <div className="max-w-[1160px] mx-auto px-12 sm:px-14">
         {/* Section Header */}
         <motion.h2
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="font-bold mb-12"
+          className="font-bold mb-8"
           style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: '16px',
+            fontFamily: 'var(--font-body)',
+            fontSize: '18px',
             letterSpacing: '-0.01em',
             color: '#000000',
           }}
@@ -198,7 +226,7 @@ export function Projects() {
         </motion.h2>
 
         {/* Uniform Grid of Squares */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {projects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
