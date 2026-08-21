@@ -12,6 +12,7 @@ interface Project {
   stack: string[];
   href: string;
   color: string; // Accent color
+  image?: string; // Thumbnail image
 }
 
 const projects: Project[] = [
@@ -22,7 +23,8 @@ const projects: Project[] = [
     metric: '~400 structures analyzed',
     stack: ['Next.js', 'Three.js', 'Mol*'],
     href: '/projects/protein-explorer',
-    color: '#63C6B4', // teal-bright
+    color: '#5FB8A8', // soft teal (cooler)
+    image: '/protein-interaction-explorer.png',
   },
   {
     id: 'gtm-engine',
@@ -31,7 +33,8 @@ const projects: Project[] = [
     metric: '42,213 operators processed',
     stack: ['TypeScript', 'Temporal.io'],
     href: '/projects/gtm-engine',
-    color: '#FFD86B', // sun
+    color: '#FFD86B', // butter yellow (warm)
+    image: '/gtm-overview.png',
   },
   {
     id: 'embedding-search',
@@ -40,7 +43,8 @@ const projects: Project[] = [
     metric: '1,000+ proteins cached',
     stack: ['FastAPI', 'ESM-2', 'FAISS'],
     href: '/projects/embedding-search',
-    color: '#7FA06A', // sage
+    color: '#E8A85A', // warm amber
+    image: '/embedding-search.png',
   },
   {
     id: 'energy-emissions',
@@ -49,7 +53,8 @@ const projects: Project[] = [
     metric: '8 features, 50 states',
     stack: ['Python', 'Statsmodels'],
     href: '/projects/energy-emissions',
-    color: '#E3B24A', // mustard
+    color: '#5FB8A8', // soft teal (cooler)
+    image: '/energy-emissions.png',
   },
   {
     id: 'lentivirus-search',
@@ -58,7 +63,8 @@ const projects: Project[] = [
     metric: 'HIV-1/2 + SIV genomes',
     stack: ['JBrowse 2', 'BioPython'],
     href: '/projects/lentivirus-search',
-    color: '#3E9E8F', // teal
+    color: '#FFD86B', // butter yellow (warm)
+    image: '/lentivirus-search.png',
   },
   {
     id: 'world-game',
@@ -67,7 +73,8 @@ const projects: Project[] = [
     metric: 'Procedural generation',
     stack: ['Java', 'A* pathfinding'],
     href: '/projects/world-game-design',
-    color: '#E8862E', // amber
+    color: '#E8A85A', // warm amber
+    image: '/world-game.png',
   },
 ];
 
@@ -77,12 +84,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   // Create darker shade for metric text (reduce lightness by ~30%)
   const getDarkerShade = (color: string): string => {
     const colorMap: Record<string, string> = {
-      '#63C6B4': '#3A9485', // teal-bright → darker teal
-      '#FFD86B': '#D4B84C', // sun → darker gold
-      '#7FA06A': '#5C7A4A', // sage → darker sage
-      '#E3B24A': '#B88F2E', // mustard → darker mustard
-      '#3E9E8F': '#2B7268', // teal → darker teal
-      '#E8862E': '#B86A1E', // amber → darker amber
+      '#5FB8A8': '#3A8A7A', // soft teal → darker teal
+      '#FFD86B': '#D4B84C', // butter yellow → dark gold
+      '#E8A85A': '#B8823A', // warm amber → dark amber
     };
     return colorMap[color] || color;
   };
@@ -98,9 +102,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       style={{ position: 'relative' }}
     >
       <motion.div
-        className="relative p-5 h-full flex flex-col justify-between border-[3px] border-black"
+        className="relative p-5 h-full flex flex-col justify-between border-[3px] border-black overflow-hidden"
         style={{
-          background: project.color,
           boxShadow: '10px 10px 0 0 #000000',
         }}
         whileHover={{
@@ -110,6 +113,17 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         }}
         transition={{ duration: 0.15, ease: 'easeOut' }}
       >
+        {/* Solid color background */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: project.color,
+            zIndex: 0,
+          }}
+        />
+
+        {/* Content wrapper with z-index */}
+        <div className="relative z-10 h-full flex flex-col justify-between">
         {/* Year badge */}
         <div
           className="inline-block px-2 py-1 self-start mb-3"
@@ -193,6 +207,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="square" />
           </svg>
         </motion.div>
+        </div>
       </motion.div>
     </motion.div>
   );
@@ -202,7 +217,7 @@ export function Projects() {
   return (
     <section
       id="work"
-      className="relative pt-12 pb-16 scroll-mt-28"
+      className="relative pt-20 pb-24 scroll-mt-28"
       style={{
         background: '#FEFDEB',
       }}
