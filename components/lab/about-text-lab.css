@@ -1,0 +1,297 @@
+/* The About text lab (/lab/about): four live directions for the About paragraph, on white cards on
+   the page's pale frame, at the size the paragraph has on the home page. */
+
+html:has(.lab-about) {
+  background: var(--frame);
+}
+
+.lab-about {
+  min-height: 100svh;
+  padding: var(--inset) var(--inset) 4rem;
+  background: var(--frame);
+  color: var(--ink);
+  font-family: var(--font-text);
+}
+
+.lab-about-inner {
+  display: grid;
+  gap: var(--inset);
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+/* ---------------- the page's opening ---------------- */
+
+.lab-about-head {
+  padding: clamp(2rem, 6vw, 4.5rem) var(--card-x) clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.lab-about-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.lab-about-head h1 {
+  max-width: 16ch;
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5.4vw, 4.4rem);
+  line-height: 0.98;
+  font-weight: var(--weight-display);
+  letter-spacing: -0.045em;
+}
+
+.lab-about-head > p:not(.lab-about-kicker) {
+  max-width: 40rem;
+  margin-top: 1.1rem;
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.lab-about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.lab-about-links a,
+.lab-replay {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap, 44px);
+  padding: 0 1.15rem;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-pill, 999px);
+  background: linear-gradient(180deg, #ffffff, var(--sky-50));
+  box-shadow: 0 10px 22px -16px rgba(23, 70, 184, 0.6);
+  font: 700 0.9rem/1 var(--font-text);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.4s var(--ease-pop),
+    box-shadow 0.4s var(--ease);
+}
+
+@media (hover: hover) {
+  .lab-about-links a:hover,
+  .lab-replay:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 28px -16px rgba(23, 70, 184, 0.7);
+  }
+}
+
+.lab-about-links a:focus-visible,
+.lab-replay:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------------- an option: what it is, then the paragraph wearing it ---------------- */
+
+.lab-option {
+  overflow: hidden;
+  border-radius: var(--radius-frame);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+.lab-option-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem 1.25rem;
+  align-items: start;
+  padding: clamp(1.5rem, 3vw, 2rem) var(--card-x) clamp(1.25rem, 2.5vw, 1.6rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.lab-option-head .lab-replay {
+  grid-column: 2;
+  justify-self: start;
+}
+
+@media (min-width: 720px) {
+  .lab-option-head {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .lab-option-head .lab-replay {
+    grid-column: 3;
+    align-self: center;
+  }
+}
+
+.lab-letter {
+  display: grid;
+  place-items: center;
+  width: clamp(2.25rem, 6vw, 2.75rem);
+  height: clamp(2.25rem, 6vw, 2.75rem);
+  border-radius: 14px;
+  background: linear-gradient(160deg, #2b8fe0, #1746b8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 10px 20px -12px rgba(23, 70, 184, 0.8);
+  font: 800 1.15rem/1 var(--font-display);
+  color: var(--white);
+}
+
+.lab-option-copy h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1.1;
+  font-weight: var(--weight-display);
+  letter-spacing: -0.035em;
+}
+
+.lab-option-copy p {
+  max-width: 46rem;
+  margin-top: 0.35rem;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.lab-option-copy .lab-kind {
+  margin-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.lab-stage {
+  padding: clamp(2.25rem, 5vw, 4.5rem) var(--card-x) clamp(2.5rem, 6vw, 5rem);
+  background: linear-gradient(180deg, #ffffff, var(--sky-50));
+}
+
+.lab-text {
+  max-width: 50rem;
+  font-size: var(--text-lead);
+  line-height: var(--leading-lead);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ---------------- A · flip board ---------------- */
+
+.flip {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.2em;
+  margin: 0 -0.04em;
+  border-radius: 0.32em;
+  background: linear-gradient(180deg, rgba(43, 143, 224, 0.07), rgba(43, 143, 224, 0.16));
+  box-shadow: inset 0 -1px 0 rgba(26, 99, 194, 0.22);
+  vertical-align: bottom;
+  white-space: nowrap;
+  overflow-x: clip;
+  overflow-y: visible;
+  color: var(--accent);
+  font-weight: 700;
+  cursor: default;
+}
+
+.flip-face {
+  display: inline-block;
+  perspective: 420px;
+}
+
+.flip .fc {
+  display: inline-block;
+  transform-origin: 50% 50% -0.35em;
+  backface-visibility: hidden;
+}
+
+.flip-ruler {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ---------------- B · magnetic letters ---------------- */
+
+.magnet-text {
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* a lifted letter turns blue and casts a short, crisp shadow on the page below it */
+.magnet-text .mc {
+  --k: 0;
+  color: color-mix(in oklab, var(--ink), #1a63c2 calc(var(--k) * 100%));
+  text-shadow: 0 calc(var(--k) * 0.16em) calc(var(--k) * 0.05em) rgba(23, 70, 184, calc(var(--k) * 0.24));
+}
+
+/* ---------------- C · decode ---------------- */
+
+.decode-text .dc {
+  font-weight: 700;
+  cursor: default;
+}
+
+.decode-text .dc--code,
+.decode-text .dc--tool {
+  color: var(--accent);
+}
+
+.decode-text .dc--bio {
+  color: #23805b;
+}
+
+/* each word of a phrase on a faint rule of its own colour, so the phrases read as something to point at */
+.decode-text .dwrap {
+  white-space: nowrap;
+}
+
+.decode-text .dw {
+  display: inline-block;
+  white-space: nowrap;
+  background: linear-gradient(color-mix(in srgb, currentColor 24%, transparent), color-mix(in srgb, currentColor 24%, transparent)) 0
+    calc(100% - 0.06em) / 100% 2px no-repeat;
+}
+
+.decode-text .dstop {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.decode-text .dw.is-decoding {
+  clip-path: inset(-0.6em 0 -0.6em 0);
+}
+
+/* ---------------- D · fold and wave ---------------- */
+
+.fold-text .wave {
+  font-weight: 700;
+}
+
+.fold-text .fw {
+  --k: 0;
+  color: color-mix(in oklab, var(--ink), #1a63c2 calc(var(--k) * 100%));
+  text-shadow: 0 calc(var(--k) * 0.3em) calc(var(--k) * 0.42em) rgba(23, 70, 184, calc(var(--k) * 0.28));
+  cursor: default;
+}
+
+.fold-text .wave .fw {
+  color: inherit;
+}
+
+/* nothing moves for anyone who asks for less motion: the paragraphs are simply there */
+@media (prefers-reduced-motion: reduce) {
+  .lab-about-links a,
+  .lab-replay {
+    transition: none;
+  }
+}

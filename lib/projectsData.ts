@@ -1,4 +1,27 @@
-import { Project } from '@/components/sections/ProjectCard';
+/** A project as the site shows it: in the work list and, later, on its own page. */
+export interface Project {
+  id: string;
+  title: string;
+  category: string;
+  categoryColor: string;
+  hoverGradient?: string;
+  gridColor?: string;
+  description: string;
+  link: string;
+  gradientBg: string;
+  screenshot?: string;
+  size?: 'large' | 'medium' | 'tall';
+  /** a drawn stand-in for projects without a screenshot (from the old cards; the redesign may use it) */
+  mockup?: 'paper' | 'genome' | 'inbox' | 'arcade' | 'confidential';
+  /** e.g. "June 2026 – August 2026" */
+  timeline?: string;
+  details?: {
+    role?: string;
+    tech?: string[];
+    highlights?: string[];
+    images?: Array<{ src: string; description: string } | string>;
+  };
+}
 
 export const projects: Project[] = [
   {

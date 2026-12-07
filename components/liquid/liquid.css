@@ -1,0 +1,308 @@
+/* The Liquid glass look: React Bits' GlassSurface, lens droplets, the loupe and the row highlight. */
+
+/* ---------------- a layer of glass behind a part's content ---------------- */
+
+.liquid-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.liquid-layer > .glass-surface {
+  position: absolute;
+  inset: 0;
+}
+
+/* the cursor as a light: a soft glare where it is, and the rim brightest on the side facing it.
+   (No blend modes here: a blended child would isolate the glass and cut it off from its backdrop.) */
+.liquid-layer::after,
+.lens-glass::after,
+.loupe-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: radial-gradient(220px circle at var(--gx, -400px) var(--gy, -400px), rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+}
+
+.liquid-layer::before,
+.lens-glass::before,
+.loupe-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1.25px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--ga, 315deg),
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.25) 18%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.25) 82%,
+    rgba(255, 255, 255, 0.95)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* the frosted glass the other looks use gives way to the liquid layer */
+html:is([data-look='liquid'], [data-look='mix']) .glass.is-liquid {
+  border-color: transparent;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 18px 40px -26px rgba(23, 70, 184, 0.5);
+}
+
+/* parts that carry a liquid layer need a positioned box for it (the photo's caption already has one) */
+.pill.is-liquid,
+.round-btn.is-liquid {
+  position: relative;
+}
+
+.is-liquid > :not(.liquid-layer) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------------- the floating nav ---------------- */
+
+.liquid-nav {
+  position: fixed;
+  top: calc(var(--inset) + 0.75rem);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  padding: 0 calc(var(--inset) + 0.75rem);
+  pointer-events: none;
+}
+
+.liquid-nav-pill {
+  position: relative;
+  width: min(100%, 52rem);
+  border-radius: 30px;
+  box-shadow: 0 18px 44px -24px rgba(23, 70, 184, 0.55);
+  pointer-events: auto;
+  visibility: hidden; /* until it slides in */
+}
+
+.liquid-nav .site-header {
+  position: relative;
+  z-index: 1;
+  min-height: 60px;
+  padding: 0 1.4rem 0 0.9rem;
+}
+
+.liquid-nav .roll {
+  transition: color 0.35s var(--ease);
+}
+
+/* over the deep blue card the glass darkens (light-dark() in GlassSurface follows color-scheme) and
+   the labels turn white */
+.liquid-nav.is-dark {
+  --ink: #ffffff;
+  --accent: #a9dcff;
+  --glass: rgba(255, 255, 255, 0.12);
+  --glass-line: rgba(255, 255, 255, 0.28);
+  color-scheme: dark;
+}
+
+@media (min-width: 1024px) {
+  .liquid-nav .site-header {
+    padding: 0 1.9rem 0 1rem;
+  }
+}
+
+/* on a phone the floating header spans the screen, and the page ends with the contact card pinned
+   under it: the card's content starts below the header */
+@media (max-width: 639px) {
+  html:is([data-look='liquid'], [data-look='mix']) .card--contact .card-inner {
+    padding-top: 5rem;
+  }
+}
+
+/* wider, the one-line "Contact me" also starts clear of the floating header */
+@media (min-width: 640px) {
+  html:is([data-look='liquid'], [data-look='mix']) .card--contact .card-inner {
+    padding-top: max(clamp(2.5rem, 7svh, 4.5rem), 5.5rem);
+  }
+}
+
+/* the header inside the greeting's card keeps its space but hides while the nav floats */
+html:is([data-look='liquid'], [data-look='mix']) .home-hero > .site-header {
+  visibility: hidden;
+}
+
+/* ---------------- lens droplets ---------------- */
+
+.lens-field {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow:
+    0 26px 50px -26px rgba(23, 70, 184, 0.55),
+    0 2px 6px -2px rgba(23, 70, 184, 0.25);
+  -webkit-backdrop-filter: blur(4px) saturate(1.5) brightness(1.05);
+  backdrop-filter: blur(4px) saturate(1.5) brightness(1.05);
+  will-change: transform;
+}
+
+.lens-view {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.lens-copy {
+  text-shadow:
+    0.012em 0 0 rgba(255, 70, 140, 0.18),
+    -0.012em 0 0 rgba(0, 150, 255, 0.22);
+}
+
+.card--contact .lens-copy {
+  text-shadow:
+    0.012em 0 0 rgba(255, 120, 190, 0.35),
+    -0.012em 0 0 rgba(120, 220, 255, 0.4);
+}
+
+.lens-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 31% 23%, rgba(255, 255, 255, 0.9) 0 3.5%, rgba(255, 255, 255, 0.3) 9%, rgba(255, 255, 255, 0) 20%),
+    radial-gradient(ellipse 38% 22% at 64% 86%, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(circle, rgba(255, 255, 255, 0) 60%, rgba(127, 208, 245, 0.08) 80%, rgba(255, 255, 255, 0.4) 97%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    inset 0 -18px 30px -14px rgba(23, 70, 184, 0.3),
+    inset 0 16px 26px -14px rgba(255, 255, 255, 0.85);
+}
+
+.card--contact .lens {
+  -webkit-backdrop-filter: blur(4px) saturate(1.3) brightness(1.15);
+  backdrop-filter: blur(4px) saturate(1.3) brightness(1.15);
+  box-shadow: 0 26px 50px -26px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------------- the loupe ---------------- */
+
+/* the browser frame holds still in this look, so the loupe can follow the cursor over it */
+.browser-slot {
+  height: clamp(200px, 19vw, 270px);
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px rgba(54, 76, 132, 0.1),
+    0 22px 44px -28px rgba(23, 70, 184, 0.55);
+}
+
+.shot-wrap {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.shot-wrap .browser-shot {
+  width: 100%;
+  height: 100%;
+}
+
+.loupe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow:
+    0 24px 44px -18px rgba(23, 70, 184, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.loupe-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  object-fit: fill;
+}
+
+.loupe-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.75) 0 3%, rgba(255, 255, 255, 0.2) 9%, rgba(255, 255, 255, 0) 20%),
+    radial-gradient(circle, rgba(255, 255, 255, 0) 64%, rgba(23, 70, 184, 0.1) 86%, rgba(255, 255, 255, 0.45) 98%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.85),
+    inset 0 -14px 24px -12px rgba(23, 70, 184, 0.35);
+}
+
+/* ---------------- liquid buttons ---------------- */
+
+html:is([data-look='liquid'], [data-look='mix']) .pill.is-liquid,
+html:is([data-look='liquid'], [data-look='mix']) .round-btn.is-liquid {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: 0 14px 30px -16px rgba(23, 70, 184, 0.55);
+}
+
+html:is([data-look='liquid'], [data-look='mix']) .card--contact .pill.is-liquid {
+  color: var(--white);
+  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.45);
+}
+
+html:is([data-look='liquid'], [data-look='mix']) .round-btn.is-liquid {
+  color: var(--ink);
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  html:is([data-look='liquid'], [data-look='mix']) .pill.is-liquid:hover,
+  html:is([data-look='liquid'], [data-look='mix']) .round-btn.is-liquid:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: inherit;
+  }
+
+  html:is([data-look='liquid'], [data-look='mix']) .card--contact .pill.is-liquid:hover {
+    color: var(--white);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lens {
+    will-change: auto;
+  }
+}

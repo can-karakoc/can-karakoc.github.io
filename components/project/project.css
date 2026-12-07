@@ -1,0 +1,408 @@
+/* A project's page (ProjectPage.tsx): the opening card, the screenshots, what I did, and onward. */
+
+/* ---------------- the opening card ---------------- */
+
+.project-hero {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 2 * var(--inset));
+  background: linear-gradient(180deg, #ffffff, #eef5ff 60%, #e6f0fb);
+}
+
+/* the header inside the card keeps its space but hides while the glass one floats */
+html:is([data-look='liquid'], [data-look='mix']) .project-hero > .site-header {
+  visibility: hidden;
+}
+
+.project-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.25rem;
+  padding: 3rem var(--card-x) clamp(2rem, 5vw, 3.5rem);
+}
+
+.project-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--tap);
+  padding: 0 1.1rem 0 0.85rem;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-pill);
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.project-back-arrow {
+  width: 1rem;
+  height: 1rem;
+  transform: scaleX(-1);
+  transition: transform 0.45s var(--ease-pop);
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .project-back:hover .project-back-arrow {
+    transform: scaleX(-1) translateX(4px);
+  }
+}
+
+.project-kind {
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.project-title {
+  max-width: 15ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7.2vw, 7.25rem);
+  line-height: 0.96;
+  font-weight: var(--weight-display);
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+
+.project-lead {
+  max-width: 44rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.project-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  margin-top: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.project-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.75rem;
+  margin: 0;
+}
+
+.project-facts dt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.project-facts dd {
+  margin: 0.2rem 0 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.project-private {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 1.25rem;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* ---------------- the screenshots ---------------- */
+
+.project-gallery {
+  background: linear-gradient(180deg, var(--sky-50), #eef4fb);
+}
+
+.shots {
+  display: grid;
+  gap: clamp(3rem, 7vw, 6rem);
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.shot {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.shot-frame {
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow:
+    0 0 0 1px rgba(54, 76, 132, 0.1),
+    0 44px 90px -46px rgba(23, 70, 184, 0.6);
+  will-change: transform;
+}
+
+.shot-frame .browser {
+  height: auto;
+}
+
+.shot-frame .browser-shot {
+  height: auto;
+  flex: none;
+  object-fit: contain;
+}
+
+.shot-frame--art {
+  width: min(100%, 60rem);
+  aspect-ratio: 400 / 260;
+  margin: 0 auto;
+  border: 6px solid var(--white);
+}
+
+.shot-frame--art .project-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.shot-caption {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.shot-index {
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  color: var(--accent);
+}
+
+/* ---------------- what I did ---------------- */
+
+.project-details {
+  background: linear-gradient(180deg, #ffffff, var(--sky-50));
+}
+
+.details-grid {
+  display: grid;
+  gap: 3rem;
+}
+
+@media (min-width: 900px) {
+  .details-grid {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+
+  .details-side {
+    position: sticky;
+    top: 7rem;
+  }
+}
+
+.details-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1;
+  font-weight: var(--weight-display);
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.highlights {
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.highlights > li {
+  border-top: 1px solid var(--line);
+}
+
+.highlight {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.25rem 0;
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.highlight-n {
+  padding-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  color: var(--accent);
+}
+
+.details-side {
+  display: grid;
+  gap: 2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: var(--glass-shadow);
+}
+
+.side-block h3 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.side-block p {
+  margin-top: 0.35rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #ffffff, var(--sky-50));
+  box-shadow: 0 8px 16px -12px rgba(23, 70, 184, 0.55);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------------- onward ---------------- */
+
+.project-next {
+  background: linear-gradient(180deg, var(--sky-50), #eef4fb);
+}
+
+.next-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 900px) {
+  .next-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    align-items: stretch;
+  }
+
+  .next-grid > .rise,
+  .next-grid .next-card {
+    height: 100%;
+  }
+}
+
+.next-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 1.1rem;
+  padding: 1rem 1rem 1.25rem;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 34px 70px -46px rgba(43, 143, 224, 0.5);
+  color: inherit;
+  text-decoration: none;
+  will-change: transform;
+  transition: box-shadow 0.6s var(--ease);
+}
+
+.next-thumb {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--sky-50);
+  box-shadow: 0 0 0 1px rgba(54, 76, 132, 0.1);
+}
+
+.next-thumb img,
+.next-thumb .project-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.next-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-right: 3.5rem;
+}
+
+.next-label {
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.next-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  line-height: 1.05;
+  font-weight: var(--weight-display);
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.next-card--big .next-title {
+  font-size: clamp(1.7rem, 3vw, 2.7rem);
+}
+
+.next-kind {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.next-go {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.4rem;
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .next-card.is-tilting,
+  .next-card:hover {
+    box-shadow: 0 64px 110px -50px rgba(43, 143, 224, 0.62);
+  }
+
+  .next-card.is-tilting .feature-light {
+    opacity: 1;
+  }
+}
+
+.next-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}

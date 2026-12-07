@@ -1,0 +1,62 @@
+/* Text lifting out of a mask, and blocks rising into place. */
+
+.mask-box {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* room for descenders, given back so the line height does not change */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+/* display punctuation, pulled in (see kernPunctuation in Reveal.tsx) */
+.pk-comma {
+  margin-left: -0.075em;
+  margin-right: -0.03em;
+}
+
+.pk-apos {
+  margin-left: -0.08em;
+  margin-right: -0.07em;
+}
+
+.mask--lines .mask-line {
+  display: block;
+  width: fit-content;
+}
+
+.mask-in {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(115%);
+  transition:
+    transform var(--mask-dur, 950ms) var(--ease-expo),
+    opacity var(--mask-dur, 950ms) var(--ease-expo);
+}
+
+.mask.is-in .mask-in {
+  opacity: 1;
+  transform: none;
+}
+
+.rise {
+  opacity: 0;
+  transform: translateY(var(--rise-y, 28px)) scale(var(--rise-scale, 1));
+  transition:
+    opacity 0.9s var(--ease-spring) var(--rise-delay, 0ms),
+    transform 1.1s var(--ease-spring) var(--rise-delay, 0ms);
+}
+
+.rise.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mask-in,
+  .rise {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,11 @@
+The fonts in this folder are licensed under the SIL Open Font License, Version 1.1
+(https://openfontlicense.org), and were taken from the Fontsource packages (Latin subset only).
+
+funnel-display.woff2        Funnel Display, Copyright 2024 The Funnel Project Authors (https://github.com/Dicotype/Funnel)
+host-grotesk.woff2          Host Grotesk, Copyright 2024 The Host Grotesk Project Authors (https://github.com/Element-Type/HostGrotesk)
+host-grotesk-italic.woff2   Host Grotesk Italic, same as above
+young-serif.woff2           Young Serif, Copyright 2023 The Young Serif Project Authors (https://github.com/noirblancrouge/YoungSerif)
+plus-jakarta-sans.woff2           Plus Jakarta Sans (variable, 200–800), Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
+plus-jakarta-sans-italic.woff2    Plus Jakarta Sans Italic, same as above
+ibm-plex-mono-400.woff2           IBM Plex Mono Regular, Copyright © 2017 IBM Corp. (https://github.com/IBM/plex)
+ibm-plex-mono-500.woff2           IBM Plex Mono Medium, same as above

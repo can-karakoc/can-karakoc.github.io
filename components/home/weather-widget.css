@@ -1,0 +1,344 @@
+/* The location card (see WeatherWidget.tsx), in this site's look: a pill of frosted white glass with
+   the weather in a glossy orb, which opens into a card of the same glass. */
+
+/* the pill keeps its place in the line while the card opens over the hero */
+.wx {
+  position: relative;
+  display: flex; /* not inline: an inline box would leave a gap under the pill and lift it off the line */
+}
+
+.wx-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 22px 44px -22px rgba(23, 70, 184, 0.45);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6) brightness(1.04);
+  backdrop-filter: blur(18px) saturate(1.6) brightness(1.04);
+  color: var(--ink);
+}
+
+/* a sheen across the top of the glass, as on the nav */
+.wx-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 45%);
+  pointer-events: none;
+}
+
+.wx-panel.is-open {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  width: min(330px, calc(100vw - 2 * var(--inset) - 2 * var(--card-x)));
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+/* on a phone the pill sits on the left, so the card opens to the right */
+@media (max-width: 639px) {
+  .wx-panel.is-open {
+    right: auto;
+    left: 0;
+  }
+}
+
+.wx-inner {
+  position: relative;
+}
+
+/* the weather in a glossy orb, coloured by the sky */
+.wx-orb {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  color: var(--white);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.85),
+    inset 0 -4px 8px rgba(10, 30, 80, 0.25),
+    0 6px 14px -6px rgba(23, 70, 184, 0.6);
+}
+
+.wx-orb svg {
+  filter: drop-shadow(0 1px 1px rgba(10, 30, 80, 0.3));
+}
+
+/* ---------------- the pill ---------------- */
+
+.wx-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 54px; /* with the panel's 1px rim, 56px */
+  padding: 0 20px 0 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wx-pill-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.wx-pill-place {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.wx-pill-time {
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .wx-pill .wx-orb {
+    transition: transform 0.5s var(--ease-pop);
+  }
+
+  .wx-pill:hover .wx-orb {
+    transform: scale(1.1) rotate(-8deg);
+  }
+}
+
+.wx-pill:focus-visible,
+.wx-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+/* the live dot, breathing */
+.wx-live {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 4px 1px rgba(34, 197, 94, 0.75);
+}
+
+.wx-live::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: wx-breathe 2s ease-in-out infinite;
+}
+
+@keyframes wx-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+/* ---------------- the card ---------------- */
+
+.wx-card {
+  padding: 14px;
+}
+
+.wx-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 2px 0 6px;
+}
+
+.wx-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.wx-close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--glass-line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.4s var(--ease-pop);
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .wx-close:hover {
+    transform: scale(1.08);
+  }
+}
+
+/* the sky behind the sun's path, in the colours of the sky right now */
+.wx-sky {
+  position: relative;
+  margin-top: 12px;
+  padding: 10px 6px 8px;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.wx-arc {
+  display: block;
+  overflow: visible;
+}
+
+.wx-body {
+  transition: opacity 0.2s ease;
+}
+
+.wx-hit {
+  cursor: pointer;
+}
+
+.wx-tip {
+  pointer-events: none;
+  font-family: var(--font-text);
+}
+
+.wx-sun-times {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -4px;
+  padding: 0 10px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(23, 46, 102, 0.72);
+}
+
+.wx-sky.is-night .wx-sun-times {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.wx-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 0 6px;
+}
+
+.wx-clock {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.wx-clock span:first-child {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.wx-period {
+  margin-bottom: 5px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.wx-date {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.wx-now {
+  display: flex;
+  max-width: 96px;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.wx-now .wx-orb {
+  width: 46px;
+  height: 46px;
+}
+
+.wx-now-label {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* the details as small tiles of glass */
+.wx-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+
+.wx-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(237, 244, 250, 0.95), rgba(226, 237, 248, 0.85));
+  box-shadow: 0 8px 16px -14px rgba(23, 70, 184, 0.6);
+}
+
+.wx-stats dt {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.wx-stats dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wx-live::after {
+    animation: none;
+  }
+}

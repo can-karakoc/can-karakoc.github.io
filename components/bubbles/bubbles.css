@@ -1,0 +1,230 @@
+/* The Bubbles look: soap bubbles with a swirling iridescent film, the cursor's bubble, small bubbles. */
+
+@property --film {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* ---------------- a card's bubbles ---------------- */
+
+.soap-field {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.soap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+}
+
+.soap-pop,
+.soap-body {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 50%;
+}
+
+.soap-pop {
+  visibility: hidden; /* until it wells up */
+}
+
+/* the film: clear in the middle, a rainbow sheen toward the rim, two window highlights */
+.soap-film {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 31% 25%, rgba(255, 255, 255, 0.95) 0 4.5%, rgba(255, 255, 255, 0.35) 9%, rgba(255, 255, 255, 0) 17%),
+    radial-gradient(ellipse 30% 16% at 66% 82%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(circle, rgba(255, 255, 255, 0) 56%, rgba(255, 255, 255, 0.12) 70%, rgba(255, 255, 255, 0.55) 93%, rgba(255, 255, 255, 0.85) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(54, 76, 132, 0.12),
+    0 10px 26px -16px rgba(23, 70, 184, 0.4);
+}
+
+.soap-film::before,
+.soap-film::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* the swirling colour, strongest at the rim */
+.soap-film::before {
+  background: conic-gradient(
+    from calc(var(--film) + var(--film-from, 0deg)),
+    #ff8fcf,
+    #ffd36e,
+    #8ff0c0,
+    #7fd0f5,
+    #9f8cff,
+    #ff8fcf
+  );
+  -webkit-mask: radial-gradient(circle, transparent 50%, rgba(0, 0, 0, 0.3) 66%, #000 90%);
+  mask: radial-gradient(circle, transparent 50%, rgba(0, 0, 0, 0.3) 66%, #000 90%);
+  opacity: 0.62;
+  animation: film var(--film-speed, 9s) linear infinite;
+}
+
+/* a second, slower band of colour drifting the other way, for the film's marbling */
+.soap-film::after {
+  background: conic-gradient(
+    from calc(180deg - var(--film) * 0.6),
+    rgba(127, 208, 245, 0) 0deg,
+    rgba(127, 208, 245, 0.55) 40deg,
+    rgba(255, 143, 207, 0) 110deg,
+    rgba(255, 211, 110, 0.45) 200deg,
+    rgba(143, 240, 192, 0) 280deg
+  );
+  -webkit-mask: radial-gradient(circle at 60% 40%, transparent 38%, #000 86%);
+  mask: radial-gradient(circle at 60% 40%, transparent 38%, #000 86%);
+  mix-blend-mode: screen;
+  opacity: 0.7;
+  animation: film calc(var(--film-speed, 9s) * 1.7) linear infinite reverse;
+}
+
+@keyframes film {
+  to {
+    --film: 360deg;
+  }
+}
+
+.soap-field--deep .soap-film {
+  background:
+    radial-gradient(circle at 31% 25%, rgba(255, 255, 255, 0.9) 0 4.5%, rgba(255, 255, 255, 0.3) 9%, rgba(255, 255, 255, 0) 17%),
+    radial-gradient(ellipse 30% 16% at 66% 82%, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(circle, rgba(255, 255, 255, 0) 58%, rgba(255, 255, 255, 0.08) 72%, rgba(255, 255, 255, 0.4) 94%, rgba(255, 255, 255, 0.7) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 12px 30px -18px rgba(0, 0, 0, 0.5);
+}
+
+.soap-field--deep .soap-film::before {
+  opacity: 0.75;
+}
+
+/* a pop: the film's ring flashing outward, and its droplets */
+.soap-ring,
+.soap-drop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.soap-ring {
+  background: conic-gradient(#ff8fcf, #ffd36e, #8ff0c0, #7fd0f5, #9f8cff, #ff8fcf);
+  -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px), #000 99%, transparent 100%);
+  mask: radial-gradient(circle closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px), #000 99%, transparent 100%);
+}
+
+.soap-drop {
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+}
+
+/* ---------------- the cursor's bubble ---------------- */
+
+.soap-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 95;
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* ---------------- small bubbles, blown from a card ---------------- */
+
+.mini-soap {
+  position: absolute;
+  z-index: 3;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0 9%, rgba(255, 255, 255, 0) 24%),
+    radial-gradient(circle, rgba(255, 255, 255, 0) 52%, rgba(255, 143, 207, 0.35) 70%, rgba(127, 208, 245, 0.55) 88%, rgba(255, 255, 255, 0.8) 100%);
+  box-shadow: inset 0 0 0 1px rgba(54, 76, 132, 0.14);
+}
+
+/* ---------------- the rest of the page, in this look ---------------- */
+
+/* the project cards hold the little bubbles they blow */
+html[data-look='bubbles'] .feature {
+  position: relative;
+}
+
+/* the row's arrow inflates into a bubble */
+html[data-look='bubbles'] .row-arrow {
+  transition:
+    opacity var(--dur) var(--ease),
+    transform 0.7s var(--ease-pop),
+    color var(--dur) var(--ease);
+}
+
+/* with bubbles, the go mark's orb is a soap bubble */
+html[data-look='bubbles'] .go::before {
+  background:
+    radial-gradient(circle at 31% 25%, rgba(255, 255, 255, 0.95) 0 6%, rgba(255, 255, 255, 0) 20%),
+    conic-gradient(from 200deg, #ff8fcf, #ffd36e, #8ff0c0, #7fd0f5, #9f8cff, #ff8fcf);
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  html[data-look='bubbles'] :is(a, button):hover .go {
+    color: var(--ink);
+  }
+}
+
+/* the about card's huge words pop into place instead of lifting (with bubbles) */
+html:is([data-look='bubbles'], [data-look='mix']) .ghost .mask-in {
+  transform: scale(0.35);
+  transform-origin: 50% 70%;
+  transition:
+    transform 1s var(--ease-pop),
+    opacity 0.45s var(--ease);
+}
+
+html:is([data-look='bubbles'], [data-look='mix']) .ghost .mask.is-in .mask-in {
+  transform: none;
+}
+
+html:is([data-look='bubbles'], [data-look='mix']) .ghost .mask-box {
+  overflow: visible;
+}
+
+.pop-count::before {
+  content: '· ';
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soap-film::before,
+  .soap-film::after {
+    animation: none;
+  }
+
+  .soap {
+    will-change: auto;
+  }
+}

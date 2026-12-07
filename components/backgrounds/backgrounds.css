@@ -1,0 +1,108 @@
+/* The moving backgrounds: A's living gradient, B's scenes and C's Vanta hero. */
+
+/* A and B: a fixed layer behind the page (the page itself sits above it at z-index 1) */
+.bg-fixed {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-background);
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg);
+}
+
+.bg-fixed .grainient-container {
+  position: absolute;
+  inset: 0;
+}
+
+/* a soft shade in the lower left, where the greeting and most of the reading sit */
+.bg-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(110% 85% at 0% 100%, rgba(4, 13, 30, 0.62), rgba(4, 13, 30, 0) 62%),
+    linear-gradient(180deg, rgba(4, 13, 30, 0) 55%, rgba(4, 13, 30, 0.35));
+}
+
+/* B: some scenes are brighter than A's gradient, so they get a little more shade */
+.bg-scrim--scenes {
+  background:
+    radial-gradient(110% 85% at 0% 100%, rgba(4, 13, 30, 0.6), rgba(4, 13, 30, 0) 62%),
+    linear-gradient(180deg, rgba(4, 13, 30, 0.12), rgba(4, 13, 30, 0.45));
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+.scene > * {
+  position: absolute !important;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* C: Vanta fills the greeting and nothing else */
+.vanta-hero {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  /* the still version (no WebGL, or reduced motion), in the same colours as the effect */
+  background:
+    radial-gradient(70% 60% at 78% 30%, rgba(111, 126, 224, 0.45), rgba(111, 126, 224, 0) 70%),
+    radial-gradient(60% 55% at 30% 70%, rgba(11, 63, 68, 0.55), rgba(11, 63, 68, 0) 70%),
+    var(--navy);
+}
+
+.vanta-host {
+  position: absolute !important;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+}
+
+.vanta-hero[data-ready] .vanta-host {
+  opacity: 1;
+}
+
+.vanta-host canvas {
+  display: block;
+}
+
+.vanta-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(90% 75% at 0% 100%, rgba(4, 13, 30, 0.7), rgba(4, 13, 30, 0) 65%),
+    linear-gradient(180deg, rgba(4, 13, 30, 0) 60%, var(--navy));
+}
+
+/* the home page: the fog sits over the living gradient and dissolves into it at the bottom of the
+   greeting; with reduced motion (or before it loads) the gradient itself shows through */
+.vanta-hero--blend {
+  background: transparent;
+  -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+}
+
+.vanta-hero--blend .vanta-scrim {
+  background: radial-gradient(90% 75% at 0% 100%, var(--shade), rgba(4, 13, 30, 0) 65%);
+}
+
+/* C: the rest of the page is still, with two faint glows so it is not flat */
+.quiet {
+  background:
+    radial-gradient(60% 40% at 90% 30%, rgba(47, 187, 170, 0.07), rgba(47, 187, 170, 0) 70%),
+    radial-gradient(60% 40% at 5% 75%, rgba(148, 163, 252, 0.07), rgba(148, 163, 252, 0) 70%),
+    var(--navy);
+}
+
+/* the page, above the fixed backgrounds */
+.page {
+  position: relative;
+  z-index: var(--z-page);
+}

@@ -1,0 +1,1912 @@
+/* The home page: Baseline's layout (rounded cards on a framed page) in the current site's light,
+   glossy Aero look. Values come from the tokens in app/globals.css. */
+
+html:has(.frame) {
+  background: var(--frame);
+}
+
+.frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--inset);
+  width: 100%;
+  padding: var(--inset);
+  overflow-x: clip;
+  background: var(--frame);
+}
+
+/* ---------------- cards ---------------- */
+
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden; /* fallback */
+  overflow: clip; /* clips to the rounded corners without breaking the sticky gradient inside */
+  border-radius: var(--radius-frame);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+.card-inner {
+  position: relative;
+  z-index: 1;
+  padding: 4rem var(--card-x) 5rem;
+}
+
+@media (min-width: 640px) {
+  .card-inner {
+    padding-top: 5rem;
+    padding-bottom: 6rem;
+  }
+}
+
+/* the faint blue grid, fading out towards the middle of a card */
+.card-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at 45% 35%, transparent 20%, rgba(0, 0, 0, 0.55) 60%, #000 90%);
+  mask-image: radial-gradient(circle at 45% 35%, transparent 20%, rgba(0, 0, 0, 0.55) 60%, #000 90%);
+}
+
+.card-grid--deep {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+}
+
+/* the living gradient inside a card: a screen-sized canvas that sticks while the card scrolls past */
+.card-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.card-bg-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  max-height: 100%;
+}
+
+.card-bg-sticky .grainient-container {
+  position: absolute;
+  inset: 0;
+}
+
+.card-bg-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 47, 122, 0.1), rgba(15, 47, 122, 0.35));
+}
+
+/* frosted white glass, as on the current site's nav and widgets */
+.glass {
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-card);
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* ---------------- the greeting's card ---------------- */
+
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - 2 * var(--inset));
+  min-height: 36rem;
+  background: linear-gradient(180deg, #ffffff, #eef5ff 60%, #e6f0fb);
+}
+
+/* the aurora: the gradient, a white glow at the top, the grid and the bubbles */
+.aurora {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.aurora .grainient-container.aurora-gradient {
+  position: absolute;
+  inset: 0;
+}
+
+.aurora-glow {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  width: min(1100px, 90%);
+  height: 70%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.2) 42%, transparent 68%);
+}
+
+.aurora-grid {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: radial-gradient(circle at 40% 42%, transparent 22%, rgba(0, 0, 0, 0.5) 58%, #000 85%);
+  mask-image: radial-gradient(circle at 40% 42%, transparent 22%, rgba(0, 0, 0, 0.5) 58%, #000 85%);
+}
+
+/* bubbles: rise, wobble and pop, from the current site */
+.bubbles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  display: block;
+}
+
+.bubble--wide {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .bubble--wide {
+    display: block;
+  }
+}
+
+.bubble-rise {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  opacity: 0;
+  animation: bubble-rise 12s ease-in-out infinite;
+}
+
+.bubble-glass {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.95) 0 6%,
+    rgba(255, 255, 255, 0.4) 13%,
+    rgba(56, 189, 248, 0.1) 56%,
+    rgba(43, 143, 224, 0.16) 78%,
+    rgba(255, 255, 255, 0.45) 97%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    inset -8px -12px 24px rgba(43, 143, 224, 0.12),
+    0 14px 30px -18px rgba(23, 70, 184, 0.35);
+  -webkit-backdrop-filter: blur(var(--bubble-blur, 10px));
+  backdrop-filter: blur(var(--bubble-blur, 10px));
+  animation: bubble-wobble 5s ease-in-out infinite;
+}
+
+.bubbles--deep .bubble-glass {
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.7) 0 6%,
+    rgba(255, 255, 255, 0.18) 13%,
+    rgba(127, 208, 245, 0.08) 56%,
+    rgba(127, 208, 245, 0.16) 80%,
+    rgba(255, 255, 255, 0.3) 97%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.28),
+    0 14px 30px -18px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes bubble-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.5);
+  }
+  14% {
+    opacity: 0.95;
+  }
+  84% {
+    opacity: 0.6;
+    transform: translateY(-220px) scale(1.05);
+  }
+  92% {
+    opacity: 0.45;
+    transform: translateY(-232px) scale(1.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-238px) scale(1.6);
+  }
+}
+
+@keyframes bubble-wobble {
+  0%,
+  100% {
+    border-radius: 50%;
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    border-radius: 46% 54% 52% 48% / 54% 48% 52% 46%;
+    transform: scale(1.04) rotate(3deg);
+  }
+  50% {
+    border-radius: 54% 46% 48% 52% / 48% 54% 46% 52%;
+    transform: scale(0.97) rotate(-2deg);
+  }
+  75% {
+    border-radius: 48% 52% 54% 46% / 52% 46% 54% 48%;
+    transform: scale(1.03) rotate(2deg);
+  }
+}
+
+/* header */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem var(--card-x) 0;
+}
+
+@media (min-width: 640px) {
+  .site-header {
+    padding-top: 2rem;
+  }
+}
+
+/* the bubble logo: it swells a little under the cursor */
+.site-brand {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  text-decoration: none;
+}
+
+.site-orb {
+  width: 2rem;
+  height: 2rem;
+  transition: transform 0.6s var(--ease-pop);
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .site-brand:hover .site-orb {
+    transform: scale(1.14);
+  }
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .site-nav {
+    gap: 1.75rem;
+  }
+}
+
+/* the current site's nav hover: the word rolls up and a blue copy rolls in from below. The tap
+   target stays 44px tall; only the one-line box inside it clips. */
+.roll {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: 600 var(--text-small) / 1.45 var(--font-text);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.roll-clip {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.roll-a,
+.roll-b {
+  display: block;
+  transition: transform 0.3s var(--ease);
+}
+
+.roll-b {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  color: var(--accent);
+}
+
+.roll:focus-visible .roll-a,
+.roll:focus-visible .roll-b {
+  transform: translateY(-100%);
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .roll:hover .roll-a,
+  .roll:hover .roll-b {
+    transform: translateY(-100%);
+  }
+}
+
+
+/* the greeting, as wide as the card: the divisor is the text's width in ems, measured once */
+/* the greeting is sized to its own box (container units), so a classic scrollbar can't push it over */
+.hero-title-wrap {
+  padding: 1.25rem var(--card-x) 0;
+  container-type: inline-size;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: calc(100cqw / 5.95);
+  line-height: 0.9;
+  font-weight: var(--weight-display);
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* the greeting's letters, one by one, so each can stretch down under the cursor (Hero.tsx); once the
+   greeting has landed its masks stop clipping, so a stretched letter shows whole */
+.hero-title .ch {
+  display: inline-block;
+  transform-origin: 50% 0%;
+}
+
+.hero-title.is-stretchy .mask-box {
+  overflow: visible;
+}
+
+/* on a phone it breaks after "Hello," and runs larger */
+@media (max-width: 639px) {
+  .hero-title {
+    font-size: calc(100cqw / 3.28);
+    white-space: normal;
+  }
+}
+
+/* bottom row */
+
+.hero-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: auto;
+  padding: 0 var(--card-x) 2rem;
+}
+
+@media (min-width: 640px) {
+  .hero-bottom {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 2.5rem;
+  }
+}
+
+/* the header and the bottom row stay above the droplets and bubbles that drift over the greeting */
+.home-hero > .site-header,
+.home-hero > .hero-bottom {
+  position: relative;
+  z-index: 2;
+}
+
+/* the current site's line, with its rotating last word */
+.hero-line {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-soft);
+}
+
+.rot {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.rot-word {
+  grid-area: 1 / 1;
+  color: #1a6fd0;
+  opacity: 0;
+  transform: translateY(105%);
+  transition:
+    transform 0.6s var(--ease-expo),
+    opacity 0.6s var(--ease-expo);
+}
+
+.rot-word.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.rot-word.is-off {
+  transform: translateY(-105%);
+}
+
+/* ---------------- work ---------------- */
+
+.card--work {
+  background: linear-gradient(180deg, var(--sky-50), #eef4fb);
+}
+
+.card .section-title {
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-title);
+  color: var(--ink);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin: var(--space-block) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .feature-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+
+/* the three cards share one top and one bottom line, whatever their titles' length */
+.feature-grid > li > .rise,
+.feature-grid .feature {
+  height: 100%;
+}
+
+/* a main project: kind and year, the browser frame, the name. GSAP leans it toward the cursor
+   (useTilt); the light follows the cursor across it */
+.feature {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1rem 1rem 1.15rem;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 34px 70px -46px rgba(43, 143, 224, 0.5);
+  color: inherit;
+  text-decoration: none;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: box-shadow 0.6s var(--ease);
+}
+
+.feature-meta {
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.feature .browser-slot {
+  display: block;
+  height: clamp(200px, 19vw, 270px);
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px rgba(54, 76, 132, 0.1),
+    0 22px 44px -28px rgba(23, 70, 184, 0.55);
+}
+
+.feature-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+}
+
+.feature-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.feature-go {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+/* the light on the card, where the cursor is */
+.feature-light {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--tx, 50%) var(--ty, 0%), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 60%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease);
+}
+
+/* the label the design system shows for the cards' old mono style */
+.feature-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .feature.is-tilting,
+  .feature:hover {
+    box-shadow: 0 64px 110px -50px rgba(43, 143, 224, 0.62);
+  }
+
+  .feature.is-tilting .feature-light {
+    opacity: 1;
+  }
+
+}
+
+.feature:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.browser {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--white);
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 30px;
+  padding: 0 10px;
+  border-bottom: 1px solid rgba(54, 76, 132, 0.1);
+  background: #f4f6f9;
+}
+
+.tl {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.tl-r {
+  background: #ff5f57;
+}
+
+.tl-y {
+  background: #febc2e;
+}
+
+.tl-g {
+  background: #28c840;
+}
+
+.browser-url {
+  margin-left: 10px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #6b7280;
+}
+
+.browser-shot {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  object-fit: cover;
+  object-position: left top;
+}
+
+/* the numbered list, with the hovered project's cover trailing the cursor over it */
+
+.rows-wrap {
+  position: relative;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.rows {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.row-preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2; /* over the rows */
+  width: clamp(15rem, 22vw, 19rem);
+  aspect-ratio: 400 / 260;
+  overflow: hidden;
+  border: 4px solid var(--white);
+  border-radius: 18px;
+  background: var(--sky-50);
+  box-shadow: 0 34px 60px -28px rgba(23, 70, 184, 0.55);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.row-art {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.row-art img,
+.row-art .project-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) 2.75rem;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (min-width: 900px) {
+  .row {
+    grid-template-columns: 2.25rem minmax(0, 1fr) minmax(9rem, 12rem) 2.75rem;
+  }
+}
+
+.row-index {
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: color var(--dur) var(--ease);
+}
+
+.row-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.row-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.3vw, 1.8rem);
+  line-height: 1.1;
+  font-weight: var(--weight-display);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  transition:
+    color 0.35s var(--ease),
+    transform 0.6s var(--ease-spring);
+}
+
+.row-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  max-width: 58ch;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+  transition: transform 0.6s var(--ease-spring);
+}
+
+.row-meta {
+  display: none;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.row-year {
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 900px) {
+  .row-meta {
+    display: flex;
+  }
+}
+
+.row-arrow {
+  justify-self: end;
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .row:hover .row-index {
+    color: var(--accent);
+  }
+
+  .row:hover .row-name {
+    color: var(--accent);
+    transform: translateX(0.6rem);
+  }
+
+  .row:hover .row-summary {
+    transform: translateX(0.6rem);
+  }
+}
+
+/* ---------------- about ---------------- */
+
+.card--about {
+  background: linear-gradient(180deg, #ffffff, var(--sky-50));
+}
+
+/* The scroll story: in each chapter a picture holds still in the middle of the screen (sticky) while
+   its beats scroll past beside it; chapters swap sides as they go. GSAP fades the words in and out
+   with the scroll (AboutStory.tsx). */
+.story {
+  display: flex;
+  flex-direction: column;
+}
+
+.chapter {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(2rem, 6vw, 6rem);
+}
+
+.chapter-beats {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.chapter-visual {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.chapter--flip .chapter-beats {
+  grid-column: 2;
+}
+
+.chapter--flip .chapter-visual {
+  grid-column: 1;
+}
+
+.chapter-hold {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100svh;
+}
+
+.chapter-picture {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+
+/* A chapter with one beat is a little more than a screen tall, so its picture holds still for a
+   moment while the words sit beside it; with more beats, they come closer together. */
+.beat {
+  display: flex;
+  align-items: center;
+  min-height: 62svh;
+}
+
+.beat:first-child,
+.beat:last-child {
+  min-height: 81svh;
+}
+
+.beat:only-child {
+  min-height: 115svh;
+}
+
+/* on wider screens each chapter starts a little before the last one ends: their pictures and words
+   sit on opposite sides, so the next picture can rise while the last one sinks away. The overlap
+   lets clicks through to whatever is showing. */
+@media (min-width: 740px) {
+  .chapter + .chapter {
+    margin-top: -25svh;
+  }
+
+  .chapter-visual,
+  .beat {
+    pointer-events: none;
+  }
+
+  .chapter-picture > *,
+  .beat-inner {
+    pointer-events: auto;
+  }
+}
+
+.beat-inner {
+  max-width: 34rem;
+}
+
+/* a beat (or a picture) with keyboard focus in it shows in full, wherever the scroll has faded it to */
+.beat:has(:focus-visible) .beat-inner,
+.chapter-picture:has(:focus-visible) {
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+
+/* a chapter's number and name */
+.beat-kicker {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  margin-bottom: 1.1rem;
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.beat-n {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.beat-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 4.6vw, 4.3rem);
+  font-weight: var(--weight-display);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.beat-text {
+  max-width: 30rem;
+  margin-top: 1.2rem;
+  font-size: clamp(1.05rem, 1.45vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.beat-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.beat-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 12px 24px -18px rgba(23, 70, 184, 0.55),
+    inset 0 1px 0 #ffffff;
+  font-size: var(--text-ui);
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.beat-link-go {
+  font-weight: 800;
+  color: var(--accent);
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .beat-link:hover {
+    color: var(--accent);
+    box-shadow:
+      0 16px 30px -18px rgba(23, 70, 184, 0.7),
+      inset 0 1px 0 #ffffff;
+    transform: translateY(-2px);
+  }
+}
+
+.beat-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* phones: each chapter's picture and then its words, one after the other, the words fading in as
+   they arrive (tablets keep the two columns) */
+@media (max-width: 739px) {
+  .chapter {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.4rem;
+  }
+
+  .chapter + .chapter {
+    margin-top: clamp(3rem, 12vw, 4.5rem);
+  }
+
+  .chapter-visual,
+  .chapter--flip .chapter-visual {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .chapter-hold {
+    position: relative;
+    height: auto;
+  }
+
+  .chapter-beats,
+  .chapter--flip .chapter-beats {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .beat,
+  .beat:first-child,
+  .beat:last-child,
+  .beat:only-child {
+    min-height: 0;
+  }
+
+  .beat-title {
+    font-size: clamp(1.9rem, 8.4vw, 2.6rem);
+  }
+}
+
+/* short phones: smaller type, so a picture and its words fit the screen together */
+@media (max-width: 739px) and (max-height: 640px) {
+  .beat-title {
+    font-size: clamp(1.6rem, 7.4vw, 2.2rem);
+  }
+
+  .beat-text {
+    margin-top: 0.8rem;
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+
+  .beat-links {
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  .beat-link {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.86rem;
+  }
+}
+
+/* 01 · graduation day, held like two cards in a hand: the Berkeley card and the photo, fanned from a
+   grip below them (GSAP places them, AboutStory.tsx). The cards' type is sized from their own
+   width (container units). */
+.hand {
+  position: relative;
+  width: min(34rem, 96%, 68svh);
+  aspect-ratio: 1 / 1.04;
+}
+
+.hand-card {
+  position: absolute;
+  top: 8%;
+  left: 21%;
+  width: 58%;
+  aspect-ratio: 3 / 4;
+  container-type: inline-size;
+  transform-origin: 50% 125%;
+  will-change: transform;
+}
+
+.hand-lift {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  transition: transform 0.5s var(--ease-spring);
+}
+
+/* pointed at, the card behind peeks up out of the hand */
+@media (hover: hover) and (min-width: 769px) {
+  .hand:hover .hand-card.is-back .hand-lift {
+    transform: translate(-5%, -7%) rotate(-3deg);
+  }
+}
+
+/* the whole hand is the button that brings the card behind to the front */
+.hand-switch {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hand-switch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* the Berkeley card: Berkeley Blue with a band of California Gold, the school at the top and the
+   degree and year at the bottom, with the year huge and faint behind them */
+.ucard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 11cqi 8cqi 8cqi;
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(90% 60% at 100% 0%, rgba(59, 126, 161, 0.5), rgba(59, 126, 161, 0) 62%),
+    linear-gradient(160deg, #003a73 0%, #003262 55%, #00244a 100%);
+  box-shadow:
+    0 40px 70px -40px rgba(0, 50, 98, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: var(--white);
+}
+
+.berk-band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 6px;
+  background: linear-gradient(90deg, #fdb515, #ffcd5c 55%, #c4820e);
+}
+
+.ucard > p {
+  position: relative;
+  z-index: 1;
+}
+
+.ucard-school {
+  font-family: var(--font-young), Georgia, serif;
+  font-size: max(0.9rem, 10cqi);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.ucard-big {
+  position: absolute;
+  right: 6cqi;
+  bottom: 25cqi;
+  font-family: var(--font-display);
+  font-size: 46cqi;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: rgba(253, 181, 21, 0.16);
+  pointer-events: none;
+}
+
+.ucard-degree {
+  margin-top: auto;
+  font-size: max(0.66rem, 5.4cqi);
+  font-weight: 700;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.ucard-year {
+  margin-top: 4cqi;
+  padding-top: 4cqi;
+  border-top: 1px solid rgba(253, 181, 21, 0.35);
+  font-size: max(0.66rem, 5.4cqi);
+  font-weight: 700;
+}
+
+.ucard-year span {
+  margin-right: 2cqi;
+  font-size: max(0.6rem, 4.4cqi);
+  color: #fdb515;
+}
+
+/* the photo, as a print */
+.pcard {
+  padding: 4.5cqi;
+  border-radius: calc(var(--radius-card) * 0.6);
+  background: #ffffff;
+  box-shadow:
+    0 40px 70px -40px rgba(10, 30, 70, 0.6),
+    0 1px 3px rgba(10, 30, 70, 0.12);
+}
+
+.pcard img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: max(4px, calc(var(--radius-card) * 0.6 - 4.5cqi));
+  object-fit: cover;
+}
+
+@media (max-width: 739px) {
+  .hand {
+    width: min(100%, 24rem);
+  }
+}
+
+/* 02 · the glass helix, on its own */
+.helix-box {
+  position: relative;
+  width: min(34rem, 92%, 64svh);
+  aspect-ratio: 1 / 1.12;
+}
+
+@media (max-width: 739px) {
+  .helix-box {
+    width: min(100%, 26rem);
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.helix {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.helix.is-dragging {
+  cursor: grabbing;
+}
+
+.helix-rungs {
+  position: absolute;
+  inset: 0;
+  z-index: 200; /* between the far beads and the near ones */
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.helix-rung {
+  stroke-linecap: round;
+}
+
+.helix-rung-half {
+  stroke-opacity: 0.88;
+}
+
+.helix-rung-gloss {
+  stroke: #ffffff;
+  stroke-opacity: 0.75;
+}
+
+.helix-rung.is-lit .helix-rung-half {
+  stroke-opacity: 1;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.85));
+}
+
+/* a glass bead: a window highlight, light pooling at the bottom, and a film of colour at the rim */
+.helix-bead {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  border-radius: 50%;
+  transform: scale(0);
+  will-change: transform, opacity;
+  background:
+    radial-gradient(circle at 34% 27%, #ffffff 0 7%, rgba(255, 255, 255, 0) 24%),
+    radial-gradient(circle at 62% 108%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 46%),
+    radial-gradient(circle at 40% 34%, #f4fbff, #bfe8ff 30%, #64bdf0 62%, #2179cc 100%);
+  box-shadow:
+    inset 0 -3px 7px rgba(6, 40, 110, 0.35),
+    0 10px 18px -10px rgba(4, 22, 70, 0.7);
+}
+
+.helix-bead--b {
+  background:
+    radial-gradient(circle at 34% 27%, #ffffff 0 7%, rgba(255, 255, 255, 0) 24%),
+    radial-gradient(circle at 62% 108%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 46%),
+    radial-gradient(circle at 40% 34%, #f3fff9, #c2f3df 30%, #6fd6b2 62%, #1f9277 100%);
+}
+
+.helix-bead::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, #ff8fcf, #ffd36e, #8ff0c0, #7fd0f5, #9f8cff, #ff8fcf);
+  -webkit-mask: radial-gradient(circle, transparent 58%, rgba(0, 0, 0, 0.5) 76%, #000 96%);
+  mask: radial-gradient(circle, transparent 58%, rgba(0, 0, 0, 0.5) 76%, #000 96%);
+  opacity: 0.32;
+}
+
+.helix--pops .helix-bead {
+  cursor: pointer;
+}
+
+.helix .soap-ring,
+.helix .soap-drop {
+  z-index: 500;
+}
+
+/* 03 · how I design: a carousel of three cards, the current one in the middle and the others
+   waiting to either side (AboutStory.tsx places them). Each card takes its colour from --tone. */
+@property --tone {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0e7490;
+}
+
+.mcar {
+  width: min(34rem, 100%);
+}
+
+/* the cards share one cell; the edges fade, so the cards waiting to the sides only peek in. The room
+   left for the cards' shadows reaches down over the controls, so only the cards themselves take the
+   pointer (a swipe on a card still reaches the view). */
+.mcar-view {
+  display: grid;
+  overflow: hidden;
+  margin: -1.5rem 0 -3.5rem;
+  padding: 1.5rem 0 3.5rem; /* room for the cards' shadows */
+  touch-action: pan-y;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+
+.mcard {
+  grid-area: 1 / 1;
+  justify-self: center;
+  width: 82%;
+  pointer-events: auto;
+  padding: clamp(1.5rem, 3vw, 2.1rem);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-frame);
+  background:
+    radial-gradient(90% 55% at 50% 0%, color-mix(in srgb, var(--tone) 15%, transparent), transparent 72%),
+    linear-gradient(168deg, #ffffff 0%, color-mix(in srgb, var(--tone) 7%, #f7faff) 100%);
+  box-shadow:
+    0 40px 70px -48px color-mix(in srgb, var(--tone) 75%, transparent),
+    inset 0 1px 0 #ffffff;
+  transition:
+    transform 0.75s var(--ease-spring),
+    opacity 0.5s var(--ease);
+}
+
+/* the cards waiting to the sides show only their colour, not their words */
+.mcard > * {
+  transition: opacity 0.4s var(--ease);
+}
+
+.mcard:not(.is-on) {
+  cursor: pointer;
+}
+
+.mcard:not(.is-on) > * {
+  opacity: 0;
+}
+
+.mcard-mark {
+  display: block;
+  width: clamp(4.5rem, 8vw, 6.5rem);
+  height: auto;
+  margin-bottom: 1.1rem;
+  filter: drop-shadow(0 14px 18px color-mix(in srgb, var(--tone) 22%, transparent));
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.mcard-n {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--tone);
+}
+
+.mcard-title {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.5vw, 2.3rem);
+  font-weight: var(--weight-display);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.mcard-text {
+  margin-top: 0.8rem;
+  font-size: clamp(0.98rem, 1.1vw, 1.06rem);
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.mcar .mcar-controls {
+  margin-top: 1.25rem;
+}
+
+.deck-meta.deck-meta--plain {
+  padding: 0 0.875rem;
+}
+
+@media (max-width: 739px) {
+  .mcar {
+    width: 100%;
+  }
+
+  .mcard {
+    width: 84%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcard,
+  .mcard > * {
+    transition: none;
+  }
+}
+
+/* ---------------- hobbies: the huge words on the left, the deck of photos on the right ---------------- */
+
+.hobbies-kicker {
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+}
+
+/* The words take their size from the stage's width (container units), so the widest line (From
+   Istanbul) always fits its column. On phones the photos and then the controls follow the words;
+   from tablets up the photos stand to the right, with the words and the controls together on the
+   left. */
+.ghost-stage {
+  position: relative;
+  display: grid;
+  grid-template-areas: 'words' 'photos' 'controls';
+  container-type: inline-size;
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.ghost {
+  position: relative;
+  z-index: 0;
+  grid-area: words;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--font-display);
+  font-size: 12.5cqi;
+  line-height: 1.02;
+  font-weight: var(--weight-display);
+  letter-spacing: -0.04em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ghost-line {
+  display: flex;
+  gap: 0.25em;
+  white-space: nowrap;
+}
+
+.ghost-word {
+  display: inline-block;
+  color: var(--ghost);
+}
+
+.ghost-word--ink {
+  color: var(--ink);
+}
+
+.hobbies-photos {
+  grid-area: photos;
+  margin-top: 2.25rem;
+}
+
+.ghost-stage > .about-controls {
+  grid-area: controls;
+}
+
+.deck-slot {
+  position: relative;
+  z-index: 1;
+  width: min(14rem, 60vw);
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  /* the spare rows above and below keep the words and controls together in the middle of the left */
+  .ghost-stage {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-areas:
+      '.        photos'
+      'words    photos'
+      'controls photos'
+      '.        photos';
+    column-gap: clamp(2rem, 5cqi, 5rem);
+  }
+
+  .ghost {
+    font-size: min(8.4cqi, 7.6rem);
+  }
+
+  .hobbies-photos {
+    align-self: center;
+    margin-top: 0;
+  }
+
+  .ghost-stage > .about-controls {
+    justify-content: flex-start;
+  }
+
+  .deck-slot {
+    width: min(17rem, 80%);
+  }
+}
+
+.deck {
+  position: relative;
+  aspect-ratio: 3 / 4;
+}
+
+/* each photo is a card in the deck; GSAP places them (and Draggable throws the top one) */
+.deck-card {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.deck-card.is-top {
+  cursor: grab;
+}
+
+.deck-card.is-top:active {
+  cursor: grabbing;
+}
+
+.deck-photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: 4px solid var(--white);
+  border-radius: var(--radius-card);
+  background: var(--sky-100);
+  box-shadow:
+    0 24px 44px -24px rgba(23, 70, 184, 0.45),
+    0 2px 8px -2px rgba(23, 70, 184, 0.16);
+}
+
+.deck-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* the photos underneath sit a little in shadow */
+.deck-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 46, 102, 0.16);
+  opacity: 1;
+  transition: opacity 0.6s var(--ease);
+  pointer-events: none;
+}
+
+.deck-card.is-top .deck-photo::after {
+  opacity: 0;
+}
+
+.deck-caption {
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-tile);
+}
+
+.deck-name {
+  font-size: var(--text-small);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.deck-role {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* the controls, together under the deck: back, the dots with the timer, the count and pause, next */
+.about-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  margin-top: 2.25rem;
+}
+
+@media (min-width: 768px) {
+  .about-controls {
+    gap: 0.875rem;
+    margin-top: 2.5rem;
+  }
+}
+
+.deck-meta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  height: 3rem;
+  padding: 0 0.375rem 0 0.75rem;
+  border-radius: var(--radius-pill);
+}
+
+@media (min-width: 640px) {
+  .deck-meta {
+    height: 3.5rem;
+    gap: 0.875rem;
+    padding: 0 0.5rem 0 1rem;
+  }
+}
+
+.deck-meta .dots {
+  gap: 0.125rem;
+}
+
+.deck-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.deck-count b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* up to small laptops: with a dot for every photo, the count gives way and the dots close up, so the
+   controls keep to the width of their column */
+@media (max-width: 1023px) {
+  .deck-count {
+    display: none;
+  }
+
+  .deck-meta .dot-btn {
+    padding-inline: 0.22rem;
+  }
+}
+
+/* the smallest phones: smaller arrows and a shorter timer, so the controls still fit across */
+@media (max-width: 360px) {
+  .ghost-stage > .about-controls {
+    gap: 0.375rem;
+  }
+
+  .ghost-stage .round-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .ghost-stage .deck-meta {
+    gap: 0.375rem;
+    padding: 0 0.25rem 0 0.5rem;
+  }
+
+  .ghost-stage .deck-meta .dot-btn {
+    padding-inline: 0.15rem;
+  }
+
+  .ghost-stage .dots--timed .dot-btn[aria-current='true'] .dot {
+    width: 1.5rem;
+  }
+}
+
+.deck-pause {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: rgba(54, 76, 132, 0.08);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.deck-pause .icon {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .deck-pause:hover {
+    background: rgba(54, 76, 132, 0.16);
+  }
+}
+
+/* ---------------- contact: the orb's deep blue ---------------- */
+
+.card--contact {
+  --vanta-shade: linear-gradient(180deg, rgba(15, 47, 122, 0.05), rgba(15, 47, 122, 0.4));
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 2 * var(--inset));
+  background: var(--royal);
+  color: var(--on-deep);
+}
+
+/* one screen tall: the call to action at the top, the footer at the foot, sized from the screen's height */
+.card--contact .card-inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 4svh, 3rem);
+  padding-top: clamp(2.5rem, 7svh, 4.5rem);
+  padding-bottom: clamp(1.5rem, 4svh, 2.5rem);
+}
+
+.card--contact .eyebrow {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.cta-band {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: clamp(1.5rem, 5svh, 3.5rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+@media (min-width: 640px) {
+  .cta-band {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+/* "Contact me", on one line at every width: sized to the space beside the button on wider screens,
+   and to the card's width on a phone */
+.cta-big {
+  margin-top: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, min(11.5vw, 16svh), 9rem);
+  line-height: 0.92;
+  font-weight: var(--weight-display);
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  color: var(--white);
+}
+
+@media (min-width: 640px) {
+  .cta-big {
+    font-size: clamp(3rem, min(7.5vw, 16svh), 9rem);
+  }
+}
+
+.foot-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.25rem, 3.5svh, 2.5rem) 1.5rem;
+}
+
+.foot-brand {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .foot-cols {
+    grid-template-columns: 1.6fr 1fr 1fr;
+  }
+
+  .foot-brand {
+    grid-column: auto;
+  }
+}
+
+.foot-brand {
+  max-width: 24rem;
+}
+
+.card--contact .wordmark {
+  color: var(--white);
+}
+
+.foot-blurb {
+  margin-top: 1rem;
+  font-size: var(--text-small);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.foot-address {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 1.5rem;
+  font-size: var(--text-small);
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.foot-address span {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.foot-head {
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.foot-col ul {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+}
+
+.foot-col a,
+.foot-address a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .foot-col a:hover,
+  .foot-address a:hover {
+    color: var(--white);
+    text-decoration: underline;
+    text-decoration-color: var(--sky);
+    text-underline-offset: 4px;
+  }
+}
+
+.foot-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem 1.25rem;
+  padding-top: clamp(1rem, 3svh, 2rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: var(--text-small);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@media (min-width: 640px) {
+  .foot-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+/* on a phone the card still fits the screen: the blurb (the greeting and About already say it) and
+   the page links (the header is always there) give way, and the other links run along one line */
+@media (max-width: 639px) {
+  .foot-blurb,
+  .foot-col--page {
+    display: none;
+  }
+
+  .cta-band {
+    padding-bottom: clamp(1.25rem, 3.5svh, 2rem);
+  }
+
+  .foot-address {
+    margin-top: 0.75rem;
+  }
+
+  .foot-col--elsewhere {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    grid-column: 1 / -1;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .foot-col--elsewhere ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.1rem;
+    margin: 0;
+  }
+}
+
+/* and on a short phone (an iPhone SE, say) the heading steps down and the credits line goes */
+@media (max-width: 639px) and (max-height: 620px) {
+  .cta-big {
+    font-size: 2.6rem;
+  }
+
+  .foot-bottom p + p {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble-rise {
+    opacity: 0.8;
+    animation: none;
+  }
+
+  .bubble-glass {
+    animation: none;
+  }
+
+  .rot-word {
+    transition: none;
+  }
+}

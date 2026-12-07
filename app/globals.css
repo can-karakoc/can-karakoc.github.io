@@ -1,545 +1,232 @@
-@import "tailwindcss";
+/* ============================================================================
+   The design system's tokens and the page's base. The look comes from the
+   current portfolio (its "Frutiger Aero" tokens on main): white and pale-sky
+   surfaces, frosted white glass, a glossy blue orb, a faint blue grid, soft
+   charcoal text and sky-blue accents, in Plus Jakarta Sans with IBM Plex Mono
+   for labels. The layout is Baseline's: rounded cards on a framed page.
+   /system shows all of it live.
+   ============================================================================ */
 
-/* ===================== FRUTIGER AERO DESIGN TOKENS ===================== */
+:root {
+  /* ---- colour: the palette (from the current site) ---- */
+  --white: #ffffff;
+  --warm-white: #f9f7f3;
+  --sky-50: #f5f9fc;
+  --sky-100: #edf4f8;
+  --sky: #7fd0f5; /* the rotating word on the current site: decoration only, too light for text */
+  --cobalt: #7cb9e8;
+  --azure: #2b8fe0; /* the orb's middle blue */
+  --royal: #1746b8; /* the orb's deep blue */
+  --cobalt-deep: #364c84;
+  --aqua: #9dd5dc;
+  --teal: #5c9a92;
+  --green: #6faf85;
+  --lavender: #a89fd9;
+  --lime: #e7f1a8;
+  --pink: #e8a5bb;
+  --charcoal: #494949;
 
-@theme inline {
-  /* === COLORS === */
-  /* Ink / Text - Softer charcoal-based */
-  --color-ink: #494949;
-  --color-ink-muted: #6B7280;
+  /* ---- colour: what each colour is for ---- */
+  --bg: var(--white);
+  --frame: #e6eef7; /* the page around the cards */
+  --surface: var(--white); /* a plain card */
+  --surface-sky: var(--sky-50);
+  --ink: var(--charcoal); /* 9:1 on white */
+  --ink-soft: #596171; /* secondary text, 6:1 on white, 5:1 on the frame */
+  --accent: #1a63c2; /* links, labels, focus: 5.8:1 on white */
+  --accent-bright: #2b8fe0; /* large text and fills only (3.4:1) */
+  --line: rgba(54, 76, 132, 0.14);
+  --ghost: #d9e3ef; /* the huge faint words in About */
+  --on-deep: var(--white); /* text on the deep blue card */
 
-  /* Soft Blue - Primary calming blue */
-  --color-cobalt: #7CB9E8;
-  --color-cobalt-bright: #95B1EE;
-  --color-cobalt-deep: #6BA5D8;
-  --color-cobalt-darker: #364C84;
+  /* frosted white glass, as on the current nav and widgets */
+  --glass: rgba(255, 255, 255, 0.5);
+  --glass-strong: rgba(255, 255, 255, 0.72);
+  --glass-line: rgba(255, 255, 255, 0.9);
+  --glass-blur: blur(16px) saturate(1.5) brightness(1.03);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 16px 34px -16px rgba(23, 70, 184, 0.35);
+  --card-shadow: 0 34px 70px -46px rgba(43, 143, 224, 0.45), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  --shade: rgba(255, 255, 255, 0.55);
 
-  /* Powder Blue / Aqua - Lighter accent */
-  --color-aqua: #9DD5DC;
-  --color-aqua-light: #B8E5EA;
-  --color-aqua-mid: #7FC4CD;
-  --color-aqua-teal: #6BB2BC;
+  /* the orb */
+  --orb: radial-gradient(circle at 34% 26%, #eaf6ff, #7fd0f5 20%, #2b8fe0 52%, #1746b8 100%);
+  --orb-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.9), 0 6px 14px -4px rgba(23, 70, 184, 0.7);
 
-  /* Teal / Green - Muted natural tones */
-  --color-teal: #5C9A92;
-  --color-green: #6FAF85;
-  --color-green-bright: #8BC99F;
+  /* ---- type ---- */
+  --font-display: var(--font-jakarta), system-ui, 'Helvetica Neue', Arial, sans-serif;
+  --font-text: var(--font-jakarta), system-ui, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, Menlo, monospace;
 
-  /* Indigo (project accents) - Softer purple-blue */
-  --color-indigo: #95B1EE;
-  --color-indigo-purple: #A89FD9;
+  --text-greeting: clamp(52px, 10vw, 168px);
+  --text-display: clamp(48px, 9vw, 140px);
+  --text-title: clamp(36px, 5vw, 64px);
+  --text-lead: clamp(22px, 2.3vw, 30px);
+  --text-intro: clamp(18px, 1.6vw, 22px);
+  --text-heading: 20px;
+  --text-body: 17px;
+  --text-ui: 15px;
+  --text-small: 14px;
+  --text-label: 11px; /* mono uppercase labels */
 
-  /* Light Green - Gentle lime replacement */
-  --color-lime: #E7F1A8;
+  --leading-display: 0.95;
+  --leading-title: 1;
+  --leading-lead: 1.4;
+  --leading-body: 1.55;
 
-  /* Pink - Softer rose */
-  --color-pink: #E8A5BB;
+  --tracking-display: -0.035em;
+  --tracking-title: -0.03em;
+  --tracking-label: 0.2em;
+  --weight-display: 800; /* Plus Jakarta Sans extra-bold, as on the current greeting */
 
-  /* Surface Gradients - Warm off-white base */
-  --color-surface-white: #F9F7F3;
-  --color-surface-sky: #F5F9FC;
-  --color-surface-blue: #EDF4F8;
-  --color-surface-projects: #F0F2F5;
+  /* ---- space ---- */
+  --gutter: clamp(20px, 5vw, 64px);
+  --max: 1280px;
+  --space-section: clamp(96px, 14vw, 200px);
+  --space-block: clamp(32px, 4vw, 56px);
+  --space-grid: 36px;
+  --tap: 44px;
 
-  /* Browser Frame Darks - Softer charcoal */
-  --color-frame-dark: #3A4556;
-  --color-frame-darker: #2D3340;
-  --color-frame-chrome: #4A5568;
-  --color-frame-chrome-dark: #353D4A;
+  /* ---- the frame: every section is a rounded card on a pale page with a thin margin ---- */
+  --inset: 0.5rem;
+  --card-x: 1.5rem;
 
-  /* Glass Surfaces - Warm off-white tint */
-  --color-glass-55: rgba(249, 247, 243, 0.55);
-  --color-glass-60: rgba(249, 247, 243, 0.6);
-  --color-glass-70: rgba(249, 247, 243, 0.7);
-  --color-glass-border: rgba(249, 247, 243, 0.9);
+  /* ---- shape (the current site's radii) ---- */
+  --radius-tile: 11px; /* browser frames, small images */
+  --radius-card: 26px; /* cards, frosted panels */
+  --radius-frame: 32px; /* the section cards */
+  --radius-pill: 999px;
+  --underline: 2px;
+  --underline-offset: 6px;
 
-  /* === TYPOGRAPHY === */
-  /* Fonts are loaded in layout.tsx */
-  --font-jakarta: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-plex: 'IBM Plex Mono', monospace;
+  /* ---- layers ---- */
+  --z-background: 0;
+  --z-page: 1;
+  --z-grain: 30;
+  --z-chrome: 40;
+  --z-lab: 45;
 
-  /* === BORDER RADIUS === */
-  --radius-pill: 100px;
-  --radius-card: 26px;
-  --radius-panel: 32px;
-  --radius-browser: 11px;
-  --radius-lg: 28px;
-
-  /* === SHADOWS === */
-  /* Glass shadows - Softer, warmer */
-  --shadow-glass-inset: inset 0 1px 0 rgba(249, 246, 242, 0.9);
-  --shadow-glass-drop: 0 12px 30px -16px rgba(124, 185, 232, 0.3);
-  --shadow-glass-card: 0 34px 70px -46px rgba(124, 185, 232, 0.4);
-  --shadow-glass-card-hover: 0 62px 116px -52px rgba(124, 185, 232, 0.5);
-
-  /* Browser frame shadow */
-  --shadow-browser: 0 44px 60px -26px rgba(73, 73, 73, 0.25), 0 0 0 1px rgba(249, 246, 242, 0.55);
-
-  /* Button shadows */
-  --shadow-button-inset: inset 0 1px 0 rgba(249, 246, 242, 0.35);
-  --shadow-button-drop: 0 6px 16px -6px rgba(124, 185, 232, 0.4);
-
-  /* === ANIMATIONS / KEYFRAMES === */
-
-  /* Orb splash */
-  --animate-splash: splash 0.5s ease-out;
-
-  /* Aurora drift animations */
-  --animate-drift1: drift1 22s ease-in-out infinite;
-  --animate-drift2: drift2 26s ease-in-out infinite;
-  --animate-drift3: drift3 24s ease-in-out infinite;
-  --animate-drift4: drift1 28s ease-in-out infinite;
-
-  /* Decorative animations */
-  --animate-bob: bob 3s ease-in-out infinite;
-  --animate-shimmer: shimmer 4s ease-in-out infinite;
-  --animate-rise: rise 8s ease-in-out infinite;
-  --animate-glint: glint 2s ease-in-out infinite;
-  --animate-sheen: sheen 3s ease-in-out infinite;
-
-  /* CTA flowing gradient */
-  --animate-ctaflow: ctaflow 6s ease-in-out infinite;
-
-  /* Headline word entrance */
-  --animate-hword: hword 0.75s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
-
-  /* === MOTION EASINGS === */
-  --ease-reveal: cubic-bezier(0.16, 0.8, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-spring-strong: cubic-bezier(0.34, 1.9, 0.5, 1);
+  /* ---- motion (scroll-driven motion and its presets live in lib/motion.ts) ---- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1); /* masks lifting text into view */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); /* things rising into place */
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1); /* hover nudges, the current site's spring */
+  --ease-curtain: cubic-bezier(0.65, 0, 0.35, 1); /* the loader */
+  --dur-fast: 0.2s;
+  --dur: 0.35s;
+  --dur-slow: 1.2s;
 }
 
-/* ===================== KEYFRAME ANIMATIONS ===================== */
-
-@keyframes splash {
-  0% {
-    opacity: 0.6;
-    transform: translate(-50%, -50%) scale(0.78);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1.9);
-  }
-}
-
-@keyframes drift1 {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(40px, -26px) scale(1.14);
+@media (min-width: 640px) {
+  :root {
+    --inset: 0.75rem;
+    --card-x: 2.5rem;
   }
 }
 
-@keyframes drift2 {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(-44px, 22px) scale(1.1);
-  }
+/* ---------------------------------------------------------------------------
+   The lab keeps the old dark prototypes (A, B, C) exactly as they were: the
+   earlier tokens, scoped to it.
+   --------------------------------------------------------------------------- */
+.theme-night {
+  --navy: #040d1e;
+  --deep: #1a3c09;
+  --green: #0d7520;
+  --teal: #2fbbaa;
+  --sky: #63b1f4;
+  --peri: #94a3fc;
+  --bg: var(--navy);
+  --ink: var(--white);
+  --ink-soft: rgba(255, 255, 255, 0.74);
+  --accent: var(--peri);
+  --line: rgba(255, 255, 255, 0.12);
+  --glass: rgba(4, 13, 30, 0.58);
+  --glass-blur: blur(14px) saturate(1.2);
+  --shade: rgba(4, 13, 30, 0.62);
+  --font-display: var(--font-funnel), 'Helvetica Neue', Arial, sans-serif;
+  --font-text: var(--font-host), 'Helvetica Neue', Arial, sans-serif;
+  --weight-display: 700;
+  --tracking-title: -0.025em;
+  --radius-card: 14px;
+  color: var(--ink);
+  font-family: var(--font-text);
 }
 
-@keyframes drift3 {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(26px, 34px) scale(1.18);
-  }
+html:has(.theme-night) {
+  background: #040d1e;
 }
 
-@keyframes bob {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-11px);
-  }
+html[data-type='serif'] .theme-night {
+  --font-display: var(--font-young), Georgia, serif;
 }
 
-@keyframes shimmer {
-  0%, 100% {
-    opacity: 0.15;
-  }
-  50% {
-    opacity: 0.6;
-  }
-}
+/* ---------------- base ---------------- */
 
-@keyframes rise {
-  0% {
-    transform: translateY(30px) scale(0.5);
-    opacity: 0;
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
-  }
-  14% {
-    opacity: 0.9;
-  }
-  84% {
-    transform: translateY(-300px) scale(1.05);
-    opacity: 0.55;
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
-  }
-  /* Pop: quick outward burst + expanding ring, like a real bubble bursting */
-  92% {
-    transform: translateY(-314px) scale(1.35);
-    opacity: 0.45;
-    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.35);
-  }
-  100% {
-    transform: translateY(-320px) scale(1.7);
-    opacity: 0;
-    box-shadow: 0 0 0 18px rgba(255, 255, 255, 0);
-  }
-}
-
-/* Organic wobble for the glass distortion bubbles. Animates border-radius
-   (reliably animatable in every browser) rather than backdrop-filter -
-   animated backdrop-filter is broadly unsupported/choppy even where the
-   static property itself works fine, so it never visibly moved. */
-@keyframes blob-wobble {
-  0%, 100% {
-    border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
-    transform: scale(1) rotate(0deg);
-  }
-  25% {
-    border-radius: 46% 54% 52% 48% / 54% 48% 52% 46%;
-    transform: scale(1.04) rotate(3deg);
-  }
-  50% {
-    border-radius: 54% 46% 48% 52% / 48% 54% 46% 52%;
-    transform: scale(0.97) rotate(-2deg);
-  }
-  75% {
-    border-radius: 48% 52% 54% 46% / 52% 46% 54% 48%;
-    transform: scale(1.03) rotate(2deg);
-  }
-}
-
-@keyframes glint {
-  0%, 100% {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes sheen {
-  0% {
-    transform: translateX(-150%) skewX(-20deg);
-  }
-  55%, 100% {
-    transform: translateX(380%) skewX(-20deg);
-  }
-}
-
-@keyframes ctaflow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-@keyframes hword {
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 200% 50%;
-  }
-}
-
-@keyframes grain {
-  0%, 100% {
-    background-position: 0% 0%;
-  }
-  10% {
-    background-position: -5% -10%;
-  }
-  20% {
-    background-position: -15% 5%;
-  }
-  30% {
-    background-position: 7% -25%;
-  }
-  40% {
-    background-position: -5% 25%;
-  }
-  50% {
-    background-position: -15% 10%;
-  }
-  60% {
-    background-position: 15% 0%;
-  }
-  70% {
-    background-position: 0% 15%;
-  }
-  80% {
-    background-position: 3% 35%;
-  }
-  90% {
-    background-position: -10% 10%;
-  }
-}
-
-@keyframes swimRight {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(calc(100vw + 200px));
-  }
-}
-
-@keyframes swimLeft {
-  0% {
-    transform: scaleX(-1) translateX(0);
-  }
-  100% {
-    transform: scaleX(-1) translateX(calc(100vw + 200px));
-  }
-}
-
-@keyframes fishFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-}
-
-@keyframes tailFlow {
-  0%, 100% {
-    transform: scaleY(1) translateX(0);
-  }
-  25% {
-    transform: scaleY(1.15) translateX(-2px);
-  }
-  50% {
-    transform: scaleY(0.9) translateX(0);
-  }
-  75% {
-    transform: scaleY(1.1) translateX(-1px);
-  }
-}
-
-@keyframes pixelTwinkle {
-  0%, 100% {
-    opacity: 0.3;
-    transform: scale(1) rotate(0deg);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.2) rotate(180deg);
-  }
-}
-
-@keyframes pixelFloat {
-  0%, 100% {
-    transform: translateY(0) translateX(0);
-  }
-  25% {
-    transform: translateY(-10px) translateX(5px);
-  }
-  50% {
-    transform: translateY(-5px) translateX(-5px);
-  }
-  75% {
-    transform: translateY(-15px) translateX(3px);
-  }
-}
-
-@keyframes pixelDissolve {
-  0% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.6;
-    transform: scale(1.1);
-  }
-  100% {
-    opacity: 0.2;
-    transform: scale(1.3);
-  }
-}
-
-@keyframes pixelFire {
-  0% {
-    transform: translateY(0) translateX(0) scale(1);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.8;
-  }
-  50% {
-    opacity: 0.6;
-  }
-  80% {
-    opacity: 0.3;
-  }
-  100% {
-    transform: translateY(-180px) translateX(var(--drift-x, 0px)) scale(0.4);
-    opacity: 0;
-  }
-}
-
-@keyframes pixelFlicker {
-  0%, 100% {
-    opacity: 0.3;
-  }
-  50% {
-    opacity: 0.7;
-  }
-}
-
-/* ===================== GLOBAL STYLES ===================== */
-
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  background: #F9F7F3;
-  font-family: var(--font-jakarta);
-  color: var(--color-ink);
+  min-height: 100vh;
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Performance optimizations */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+img {
+  display: block;
+  max-width: 100%;
 }
 
-/* GPU acceleration for common animated elements
-   Safari optimization: Only use will-change during active animations,
-   not persistently. Persistent will-change can cause memory issues. */
-.mag,
-[class*="motion-"],
-.reveal,
-.grain,
-.aero-grid {
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  perspective: 1000px;
+a {
+  color: inherit;
 }
 
-/* Ensure body allows portals to render on top */
-body {
-  position: relative;
-  z-index: auto;
+h1,
+h2,
+h3,
+p {
+  margin: 0;
 }
 
-/* ===================== UTILITY CLASSES ===================== */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
 
-/* Aero grid texture */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* the one underline: links show it on hover, the call to action always */
+.u-line {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-bright);
+  text-decoration-thickness: var(--underline);
+  text-underline-offset: var(--underline-offset);
+}
+
+/* the faint blue grid from the current site */
 .aero-grid {
   background-image:
-    linear-gradient(rgba(29, 78, 216, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(29, 78, 216, 0.09) 1px, transparent 1px);
+    linear-gradient(rgba(29, 78, 216, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 78, 216, 0.08) 1px, transparent 1px);
   background-size: 46px 46px;
-  -webkit-mask-image: radial-gradient(
-    circle at 40% 42%,
-    transparent 22%,
-    rgba(0, 0, 0, 0.5) 58%,
-    #000 85%
-  );
-  mask-image: radial-gradient(
-    circle at 40% 42%,
-    transparent 22%,
-    rgba(0, 0, 0, 0.5) 58%,
-    #000 85%
-  );
-}
-
-/* Grain texture overlay */
-.grain {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.18;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Scroll reveal system */
-.reveal {
-  transition: opacity 0.7s var(--ease-reveal), transform 0.7s var(--ease-reveal);
-}
-
-html.armed .reveal:not(.in) {
-  opacity: 0.55;
-  transform: translateY(26px) scale(0.995);
-}
-
-.reveal.in {
-  opacity: 1;
-  transform: none;
-}
-
-/* Headline word entrance */
-.hword {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(24px) rotate(2deg);
-  animation: var(--animate-hword);
-}
-
-/* Springy hover effect (.mag) */
-.mag {
-  transition: transform 0.45s var(--ease-spring), box-shadow 0.3s ease;
-}
-
-.mag:hover {
-  transform: translateY(-4px) scale(1.06);
-}
-
-.mag:active {
-  transform: translateY(-1px) scale(0.98);
-  transition: transform 0.12s ease;
-}
-
-/* No-JS fallback - ensure content is always visible */
-html:not(.armed) .reveal {
-  opacity: 1;
-  transform: none;
-}
-
-/* ASCII Matrix Rain Animation */
-@keyframes matrixRain {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.2;
-  }
-  90% {
-    opacity: 0.15;
-  }
-  100% {
-    transform: translateY(100%);
-    opacity: 0;
-  }
 }
