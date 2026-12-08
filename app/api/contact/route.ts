@@ -1,19 +1,23 @@
-import { after, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 
 /**
- * Delivers the contact form straight to Can's inbox via FormSubmit (https://formsubmit.co),
- * which needs no account or API key. The recipient stays on the server so it never ships
- * in the client bundle. Override it with CONTACT_TO_EMAIL if needed.
+ * Delivers the contact form straight to Can's inbox through Resend (https://resend.com).
  *
- * Note: FormSubmit sends a one-time activation email to the recipient on the first
- * submission from a site; messages are delivered once that link is clicked. Activation
- * is tied to the sending site, so every request names the live domain (www.cankarakoc.com
- * redirects to cankarakoc.com). Local dev and production then share one activation.
+ * Needs RESEND_API_KEY in the environment (.env.local locally, Vercel project settings live).
+ * Without a verified domain, Resend only sends from onboarding@resend.dev, and only to the
+ * email address the Resend account was created with, so that account must use TO_EMAIL.
+ * After verifying cankarakoc.com in Resend, set CONTACT_FROM_EMAIL to e.g.
+ * "Portfolio <hello@cankarakoc.com>".
  */
+const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const TO_EMAIL = process.env.CONTACT_TO_EMAIL || 'cankarakoc103@gmail.com';
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://cankarakoc.com').replace(/\/$/, '');
+const FROM_EMAIL = process.env.CONTACT_FROM_EMAIL || 'Portfolio <onboarding@resend.dev>';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const SEND_FAILED = 'The message couldn’t be sent. Please try again.';
+
+const escapeHtml = (value: string) =>
+  value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 export async function POST(request: Request) {
   let payload: Record<string, unknown>;
@@ -38,40 +42,42 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'That email address doesn’t look right.' }, { status: 400 });
   }
 
-  // FormSubmit can take 15–50s to answer, so reply to the visitor now and deliver after the
-  // response (on Vercel, after() keeps the function alive until the send finishes).
-  after(() => deliver({ name, email, note }));
+  if (!RESEND_API_KEY) {
+    console.error('[contact] RESEND_API_KEY is not set');
+    return NextResponse.json({ error: SEND_FAILED }, { status: 500 });
+  }
 
-  return NextResponse.json({ ok: true });
-}
+  const text = `${note}\n\n— ${name}${email ? ` (${email})` : ''}`;
+  const html = `<p style="white-space:pre-wrap">${escapeHtml(note)}</p><p>— ${escapeHtml(name)}${
+    email ? ` (<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>)` : ''
+  }</p>`;
 
-async function deliver({ name, email, note }: { name: string; email: string; note: string }) {
   try {
-    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(TO_EMAIL)}`, {
+    const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
-      signal: AbortSignal.timeout(120_000),
+      signal: AbortSignal.timeout(10_000),
       headers: {
+        Authorization: `Bearer ${RESEND_API_KEY}`,
         'Content-Type': 'application/json',
-        Accept: 'application/json',
-        Origin: SITE_URL,
-        Referer: `${SITE_URL}/`,
       },
       body: JSON.stringify({
-        _subject: `Portfolio: hello from ${name}`,
-        _template: 'table',
-        _captcha: 'false',
-        ...(email ? { _replyto: email } : {}),
-        name,
-        email: email || '(not given)',
-        message: note,
+        from: FROM_EMAIL,
+        to: [TO_EMAIL],
+        subject: `Portfolio: hello from ${name}`,
+        text,
+        html,
+        ...(email ? { reply_to: email } : {}),
       }),
     });
 
-    const data = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
-    if (!res.ok || String(data.success) !== 'true') {
-      console.error('[contact] FormSubmit rejected the message', res.status, data);
+    if (!res.ok) {
+      console.error('[contact] Resend rejected the message', res.status, await res.text().catch(() => ''));
+      return NextResponse.json({ error: SEND_FAILED }, { status: 502 });
     }
+
+    return NextResponse.json({ ok: true });
   } catch (error) {
     console.error('[contact] send failed', error);
+    return NextResponse.json({ error: SEND_FAILED }, { status: 502 });
   }
 }
