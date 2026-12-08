@@ -7,13 +7,14 @@ import { SmoothScroll } from '@/components/scroll/SmoothScroll';
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-TTWS5D5KRN';
 
 // The faces (app/fonts/LICENSE.txt). The site uses the current portfolio's pair: Plus Jakarta Sans
-// for everything, IBM Plex Mono for the small uppercase labels. Funnel Display, Host Grotesk and
-// Young Serif remain only for the lab's old prototypes, so they are never preloaded.
+// for everything, IBM Plex Mono for the small uppercase labels; both are preloaded. Nothing is set
+// in italic, so Plus Jakarta Sans' italic is left out (add it back here if that changes). Young Serif
+// sets the Berkeley card (and the lab's serif option), and Funnel Display and Host Grotesk only the
+// lab's old prototypes, so none of those three is preloaded: each comes only where it is used.
 const jakarta = localFont({
-  src: [
-    { path: './fonts/plus-jakarta-sans.woff2', weight: '200 800', style: 'normal' },
-    { path: './fonts/plus-jakarta-sans-italic.woff2', weight: '200 800', style: 'italic' },
-  ],
+  src: './fonts/plus-jakarta-sans.woff2',
+  weight: '200 800',
+  style: 'normal',
   variable: '--font-jakarta',
   display: 'swap',
   fallback: ['system-ui', 'Helvetica Neue', 'Arial', 'sans-serif'],
@@ -88,7 +89,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: TYPE_CHOICE }} />
       </head>
-      <body>
+      {/* browser extensions add their own attributes to the body before React loads (ColorZilla's
+          cz-shortcut-listen, for one), which would otherwise be reported as a hydration mismatch */}
+      <body suppressHydrationWarning>
         <SmoothScroll>{children}</SmoothScroll>
       </body>
       <GoogleAnalytics gaId={GA_ID} />

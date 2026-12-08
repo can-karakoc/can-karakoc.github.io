@@ -32,3 +32,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .env.local
+
+# local working files, kept out of the repo
+Claude outputs/
+system-page.png

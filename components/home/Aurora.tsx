@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Grainient from '@/components/bits/Grainient/Grainient';
@@ -64,16 +64,33 @@ export function Bubbles({ tone = 'light' }: { tone?: 'light' | 'deep' }) {
   );
 }
 
+const PHONE = '(max-width: 639px)';
+
+/** whether the screen is phone-sized (false while rendering on the server; the gradient only draws in the browser) */
+function usePhone() {
+  return useSyncExternalStore(
+    (change) => {
+      const query = window.matchMedia(PHONE);
+      query.addEventListener('change', change);
+      return () => query.removeEventListener('change', change);
+    },
+    () => window.matchMedia(PHONE).matches,
+    () => false,
+  );
+}
+
 /**
  * The background behind the greeting: the current site's aurora (soft cyan, green, cobalt and teal
  * glows drifting over white and pale sky), rebuilt with React Bits' Grainient so it moves smoothly and
  * stirs under the cursor, with the white glow at the top, the faint blue grid and (in the Aero look)
- * the bubbles. The other looks bring their own: glass droplets, or soap bubbles you can pop.
+ * the bubbles. On a phone its colours come as soft patches spread evenly over the card (see
+ * motion.auroraPhone). The other looks bring their own: glass droplets, or soap bubbles you can pop.
  */
 export function Aurora({ bubbles = true }: { bubbles?: boolean }) {
+  const phone = usePhone();
   return (
     <div className="aurora" aria-hidden="true">
-      <Grainient colors={AURORA} {...motion.aurora} clickSwirl={false} className="aurora-gradient" />
+      <Grainient colors={AURORA} {...motion.aurora} {...(phone ? motion.auroraPhone : null)} clickSwirl={false} className="aurora-gradient" />
       <div className="aurora-glow" />
       <div className="aero-grid aurora-grid" />
       {bubbles && <Bubbles />}

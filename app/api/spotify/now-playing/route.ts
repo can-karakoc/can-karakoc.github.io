@@ -4,6 +4,15 @@ const client_id = process.env.SPOTIFY_CLIENT_ID;
 const client_secret = process.env.SPOTIFY_CLIENT_SECRET;
 const refresh_token = process.env.SPOTIFY_REFRESH_TOKEN;
 
+/**
+ * Every visitor's page asks for this every 15 seconds. On Vercel, the edge keeps one answer for 15
+ * seconds and serves it to everyone asking (and an older one for up to a minute while it fetches the
+ * next), so Spotify is asked about once every 15 seconds in all rather than once per visitor.
+ */
+const CACHE = { 'Cache-Control': 'public, s-maxage=15, stale-while-revalidate=60' };
+
+const reply = (data: object) => NextResponse.json(data, { headers: CACHE });
+
 const TOKEN_ENDPOINT = 'https://accounts.spotify.com/api/token';
 const NOW_PLAYING_ENDPOINT = 'https://api.spotify.com/v1/me/player/currently-playing';
 const RECENTLY_PLAYED_ENDPOINT = 'https://api.spotify.com/v1/me/player/recently-played?limit=1';
@@ -86,7 +95,7 @@ export async function GET() {
       // Cache this track
       lastKnownTrack = trackData;
 
-      return NextResponse.json(trackData);
+      return reply(trackData);
     }
 
     // If nothing is playing, get the last played track
@@ -112,23 +121,23 @@ export async function GET() {
       // Cache this track
       lastKnownTrack = trackData;
 
-      return NextResponse.json(trackData);
+      return reply(trackData);
     }
 
     // If API fails but we have a cached track, return it
     if (lastKnownTrack) {
-      return NextResponse.json({ ...lastKnownTrack, isPlaying: false });
+      return reply({ ...lastKnownTrack, isPlaying: false });
     }
 
-    return NextResponse.json({ isPlaying: false });
+    return reply({ isPlaying: false });
   } catch (error) {
     console.error('Error fetching Spotify data:', error);
 
     // Return cached track on error
     if (lastKnownTrack) {
-      return NextResponse.json({ ...lastKnownTrack, isPlaying: false });
+      return reply({ ...lastKnownTrack, isPlaying: false });
     }
 
-    return NextResponse.json({ isPlaying: false, error: 'Failed to fetch data' });
+    return reply({ isPlaying: false, error: 'Failed to fetch data' });
   }
 }

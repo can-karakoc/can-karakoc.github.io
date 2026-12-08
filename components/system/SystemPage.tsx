@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
 import Counter from '@/components/bits/Counter/Counter';
@@ -14,6 +15,7 @@ import { LiveDock } from '@/components/site/LiveDock';
 import { kernPunctuation, MaskLines, MaskWords, Rise } from '@/components/motion/Reveal';
 import { ArrowButton, ArrowIcon, CloseButton, Dots, Eyebrow, PillButton, Wordmark } from '@/components/ui/ui';
 import { luminance } from '@/lib/color';
+import { resized, sizeOf } from '@/lib/images';
 import { about, contact, featured, greeting, intro } from '@/lib/content';
 import { motion } from '@/lib/motion';
 import { AURORA, DEEP } from '@/lib/palettes';
@@ -207,7 +209,7 @@ function LoupeDemo() {
           <span className="browser-url">protein-io.vercel.app</span>
         </div>
         <div className="shot-wrap">
-          <img className="browser-shot" src={sample.image} alt={`${sample.title}, a screenshot`} draggable={false} />
+          <Image className="browser-shot" src={sample.image} alt={`${sample.title}, a screenshot`} {...sizeOf(sample.image)} sizes="(min-width: 640px) 560px, 92vw" draggable={false} />
           <Loupe src={sample.image} />
         </div>
       </div>
@@ -323,6 +325,8 @@ const PRESETS: { name: keyof typeof motion; what: string }[] = [
   { name: 'card', what: 'project cards, under the pointer' },
   { name: 'chapter', what: 'when a section’s palette takes over' },
   { name: 'aurora', what: 'the aurora behind the greeting' },
+  { name: 'auroraPhone', what: 'the aurora on a phone: its colours as soft patches spread evenly' },
+  { name: 'stretch', what: 'the greeting’s letters under the cursor, in a bell curve' },
   { name: 'deep', what: 'the deep blue behind the contact card' },
   { name: 'rotate', what: 'the greeting line’s rotating word' },
   { name: 'grain', what: 'the film grain' },
@@ -512,7 +516,7 @@ export function SystemPage() {
             <div className="sys-surface-demo">
               {sample?.image && (
                 <TiltedCard
-                  imageSrc={sample.image}
+                  imageSrc={resized(sample.image, 400)}
                   altText={`${sample.title}, a screenshot`}
                   captionText={sample.title}
                   containerHeight="200px"

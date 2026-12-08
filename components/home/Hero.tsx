@@ -9,7 +9,7 @@ import { soapy, useLook } from '@/components/look/Look';
 import { MaskLines, MaskWords, Rise } from '@/components/motion/Reveal';
 import { SECTIONS, useShell } from '@/components/shell/Shell';
 import { Mark } from '@/components/ui/ui';
-import { greeting, heroLine } from '@/lib/content';
+import { greeting, heroLine, wordmark } from '@/lib/content';
 import { motion } from '@/lib/motion';
 import { Aurora } from './Aurora';
 import { WeatherWidget } from './WeatherWidget';
@@ -56,9 +56,9 @@ function RollLink({ href, children }: { href: string; children: string }) {
 }
 
 /**
- * The header: the bubble logo on the left and the links on the right, on every screen size (there is
- * no menu to open). It sits inside the greeting's card, or floats as a pill of glass. On a project's
- * page the links lead back to the home page's sections.
+ * The header: the logo (the bubble and "can") on the left and the links on the right, on every
+ * screen size (there is no menu to open). It sits inside the greeting's card, or floats as a pill of
+ * glass. On a project's page the links lead back to the home page's sections.
  */
 export function SiteHeader() {
   const { openContact } = useShell();
@@ -67,6 +67,7 @@ export function SiteHeader() {
     <header className="site-header">
       <a className="site-brand" href={home ? '#top' : '/'} aria-label={home ? 'Back to the top' : 'Home'}>
         <Mark className="site-orb" />
+        <span className="site-name">{wordmark}</span>
       </a>
       <nav className="site-nav" aria-label="Sections">
         {SECTIONS.filter((s) => s.id !== 'contact').map((s) => (
@@ -105,10 +106,13 @@ function RotatingWord({ words, play }: { words: string[]; play: boolean }) {
 }
 
 /**
- * On a computer with a mouse, the greeting's letters stretch downward under the cursor, the nearest
- * most and its neighbours a little, and spring back (with a small overshoot) as it moves on or
- * leaves. Each letter runs on a spring on GSAP's ticker, which stops once they are all at rest. It
- * starts once the greeting has landed; on touch screens and with reduced motion nothing changes.
+ * On a computer with a mouse, the greeting's letters stretch downward under the cursor in a bell
+ * curve, like a normal distribution: each letter hangs from the top of its own ink and its bottom is
+ * pulled down along the curve, the nearest one furthest (to over twice the capitals' height), the
+ * ones either side less and less, about seven letters in all, so the letters' bottoms trace the bell
+ * exactly; they spring back (with a small overshoot) as it moves on or leaves. Each letter runs on a
+ * spring on GSAP's ticker, which stops once they are all at rest. It starts once the greeting has
+ * landed; on touch screens and with reduced motion nothing changes.
  */
 function useStretch(ref: RefObject<HTMLElement | null>, on: boolean) {
   useEffect(() => {
@@ -121,22 +125,57 @@ function useStretch(ref: RefObject<HTMLElement | null>, on: boolean) {
     title.classList.add('is-stretchy');
     const { stretch: MAX, reach: REACH, stiffness: K, damping: C } = motion.stretch;
 
-    const springs = letters.map(() => ({ v: 1, speed: 0, aim: 1 }));
+    // each letter's spring: how far its bottom is pulled down, as a share of the bell's full drop
+    const springs = letters.map(() => ({ v: 0, speed: 0, aim: 0 }));
     let centres: number[] = [];
-    let reach = 1;
-    const measure = () => {
-      centres = letters.map((el) => {
-        const r = el.getBoundingClientRect();
-        return r.left + r.width / 2;
+    let heights: number[] = [];
+    const size = () => parseFloat(getComputedStyle(title).fontSize);
+    let drop = size() * 0.72 * MAX;
+    let reach = size() * REACH;
+    const ink = document.createElement('canvas').getContext('2d');
+
+    const apply = () =>
+      springs.forEach((s, i) => {
+        // stretched down from the top of its ink, and a touch narrower, as if pulled; springing back,
+        // it squashes no more than a capital would
+        const ratio = drop / (heights[i] || drop);
+        const pull = s.v >= 0 ? s.v * ratio : s.v * Math.min(ratio, 1.25);
+        gsap.set(letters[i], { scaleY: 1 + pull, scaleX: 1 - s.v * 0.14 });
       });
-      reach = parseFloat(getComputedStyle(title).fontSize) * REACH;
+
+    // where each letter is, and the top and height of its ink (the type's own measures, read on a
+    // canvas, from the line's baseline), measured with the letters at rest
+    const measure = () => {
+      gsap.set(letters, { clearProps: 'transform' });
+      const style = getComputedStyle(title);
+      const px = parseFloat(style.fontSize);
+      const probe = document.createElement('span');
+      probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+      title.appendChild(probe);
+      const baseline = probe.getBoundingClientRect().bottom;
+      probe.remove();
+      if (ink) ink.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      centres = [];
+      heights = [];
+      letters.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const glyph = ink?.measureText(el.textContent ?? '');
+        const top = baseline - (glyph ? glyph.actualBoundingBoxAscent : px * 0.72);
+        const bottom = baseline + (glyph ? glyph.actualBoundingBoxDescent : 0);
+        centres.push(r.left + r.width / 2);
+        heights.push(Math.max(1, bottom - top));
+        gsap.set(el, { transformOrigin: `50% ${top - r.top}px` });
+      });
+      drop = px * 0.72 * MAX;
+      reach = px * REACH;
+      apply();
     };
 
     let running = false;
     const tick = (_time: number, deltaMs: number) => {
       const dt = Math.min(0.05, deltaMs / 1000);
       let moving = false;
-      springs.forEach((s, i) => {
+      springs.forEach((s) => {
         s.speed += (K * (s.aim - s.v) - C * s.speed) * dt;
         s.v += s.speed * dt;
         if (Math.abs(s.aim - s.v) > 0.0005 || Math.abs(s.speed) > 0.0005) moving = true;
@@ -144,9 +183,8 @@ function useStretch(ref: RefObject<HTMLElement | null>, on: boolean) {
           s.v = s.aim;
           s.speed = 0;
         }
-        // stretched down, and a touch narrower, as if pulled
-        gsap.set(letters[i], { scaleY: s.v, scaleX: 1 - (s.v - 1) * 0.12 });
       });
+      apply();
       if (!moving) {
         gsap.ticker.remove(tick);
         running = false;
@@ -163,8 +201,7 @@ function useStretch(ref: RefObject<HTMLElement | null>, on: boolean) {
     const move = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return;
       const box = title.getBoundingClientRect();
-      const over =
-        event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom + box.height * MAX;
+      const over = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom + drop;
       if (!over) {
         if (inside) leave();
         return;
@@ -173,13 +210,13 @@ function useStretch(ref: RefObject<HTMLElement | null>, on: boolean) {
       inside = true;
       springs.forEach((s, i) => {
         const d = (event.clientX - centres[i]) / reach;
-        s.aim = 1 + MAX * Math.exp(-d * d);
+        s.aim = Math.exp(-d * d);
       });
       wake();
     };
     const leave = () => {
       inside = false;
-      springs.forEach((s) => (s.aim = 1));
+      springs.forEach((s) => (s.aim = 0));
       wake();
     };
     const resize = () => {
@@ -194,7 +231,7 @@ function useStretch(ref: RefObject<HTMLElement | null>, on: boolean) {
       document.documentElement.removeEventListener('pointerleave', leave);
       window.removeEventListener('resize', resize);
       gsap.ticker.remove(tick);
-      gsap.set(letters, { clearProps: 'transform' });
+      gsap.set(letters, { clearProps: 'transform,transformOrigin' });
       title.classList.remove('is-stretchy');
     };
   }, [ref, on]);

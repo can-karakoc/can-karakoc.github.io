@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { Rise } from '@/components/motion/Reveal';
@@ -9,6 +10,7 @@ import { SectionTitle } from '@/components/site/Parts';
 import { GoArrow } from '@/components/ui/ui';
 import { ProjectArt } from '@/components/work/ProjectArt';
 import { featured, more, type WorkItem } from '@/lib/content';
+import { sizeOf } from '@/lib/images';
 
 /** the address shown in a browser frame: the project's host, or "private" for client work */
 export const hostOf = (item: { href?: string }) => {
@@ -20,8 +22,30 @@ export const hostOf = (item: { href?: string }) => {
   }
 };
 
-/** the current site's browser frame: three dots, an address, the screenshot */
-export function BrowserFrame({ item, src, alt, eager = false }: { item: { href?: string }; src: string; alt: string; eager?: boolean }) {
+/**
+ * How wide a main project's screenshot is drawn (it covers its frame, so a little wider than the
+ * frame where the frame is short): a third of the screen on laptops, about 320px on tablets, and
+ * most of the screen on phones.
+ */
+const CARD_SIZES = '(min-width: 1024px) 31vw, (min-width: 768px) 320px, 84vw';
+
+/**
+ * The current site's browser frame: three dots, an address, the screenshot. The screenshot comes
+ * through next/image, at the width it shows on this screen (`sizes`) rather than in full.
+ */
+export function BrowserFrame({
+  item,
+  src,
+  alt,
+  eager = false,
+  sizes = CARD_SIZES,
+}: {
+  item: { href?: string };
+  src: string;
+  alt: string;
+  eager?: boolean;
+  sizes?: string;
+}) {
   return (
     <div className="browser">
       <div className="browser-bar">
@@ -30,7 +54,7 @@ export function BrowserFrame({ item, src, alt, eager = false }: { item: { href?:
         <span className="tl tl-g" />
         <span className="browser-url">{hostOf(item)}</span>
       </div>
-      <img className="browser-shot" src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} draggable={false} />
+      <Image className="browser-shot" src={src} alt={alt} {...sizeOf(src)} sizes={sizes} loading={eager ? 'eager' : 'lazy'} draggable={false} />
     </div>
   );
 }
@@ -152,7 +176,11 @@ function WorkList() {
       <div ref={card} className="row-preview" aria-hidden="true">
         {more.map((item) => (
           <span key={item.id} className="row-art">
-            {item.image ? <img src={item.image} alt="" /> : <ProjectArt kind={item.art ?? 'paper'} id={`row-${item.id}`} />}
+            {item.image ? (
+              <Image src={item.image} alt="" {...sizeOf(item.image)} sizes="23rem" />
+            ) : (
+              <ProjectArt kind={item.art ?? 'paper'} id={`row-${item.id}`} />
+            )}
           </span>
         ))}
       </div>

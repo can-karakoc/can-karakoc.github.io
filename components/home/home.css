@@ -258,12 +258,23 @@ html:has(.frame) {
   }
 }
 
-/* the bubble logo: it swells a little under the cursor */
+/* the logo: the bubble and "can"; the bubble swells a little under the cursor */
 .site-brand {
   display: flex;
   align-items: center;
+  gap: 0.6rem;
   min-height: var(--tap);
+  color: var(--ink);
   text-decoration: none;
+}
+
+.site-name {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
 }
 
 .site-orb {
@@ -772,9 +783,10 @@ html:has(.frame) {
   background: linear-gradient(180deg, #ffffff, var(--sky-50));
 }
 
-/* The scroll story: in each chapter a picture holds still in the middle of the screen (sticky) while
-   its beats scroll past beside it; chapters swap sides as they go. GSAP fades the words in and out
-   with the scroll (AboutStory.tsx). */
+/* The story: three chapters, each a full screen with its words on one side and its picture on the
+   other (they swap sides as they go). On a wheel or trackpad each scroll moves on by a whole
+   chapter and the page holds there; GSAP brings a chapter's picture and words in as it arrives and
+   fades them as it leaves (AboutStory.tsx). */
 .story {
   display: flex;
   flex-direction: column;
@@ -784,7 +796,10 @@ html:has(.frame) {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
   column-gap: clamp(2rem, 6vw, 6rem);
+  min-height: 100svh;
+  padding-block: 5.5rem 2rem; /* the nav floats over the top of the screen */
 }
 
 .chapter-beats {
@@ -808,54 +823,10 @@ html:has(.frame) {
   grid-column: 1;
 }
 
-.chapter-hold {
-  position: sticky;
-  top: 0;
-  display: grid;
-  place-items: center;
-  height: 100svh;
-}
-
 .chapter-picture {
   display: grid;
   place-items: center;
   width: 100%;
-}
-
-/* A chapter with one beat is a little more than a screen tall, so its picture holds still for a
-   moment while the words sit beside it; with more beats, they come closer together. */
-.beat {
-  display: flex;
-  align-items: center;
-  min-height: 62svh;
-}
-
-.beat:first-child,
-.beat:last-child {
-  min-height: 81svh;
-}
-
-.beat:only-child {
-  min-height: 115svh;
-}
-
-/* on wider screens each chapter starts a little before the last one ends: their pictures and words
-   sit on opposite sides, so the next picture can rise while the last one sinks away. The overlap
-   lets clicks through to whatever is showing. */
-@media (min-width: 740px) {
-  .chapter + .chapter {
-    margin-top: -25svh;
-  }
-
-  .chapter-visual,
-  .beat {
-    pointer-events: none;
-  }
-
-  .chapter-picture > *,
-  .beat-inner {
-    pointer-events: auto;
-  }
 }
 
 .beat-inner {
@@ -868,25 +839,6 @@ html:has(.frame) {
   opacity: 1 !important;
   transform: none !important;
   pointer-events: auto !important;
-}
-
-/* a chapter's number and name */
-.beat-kicker {
-  display: flex;
-  align-items: baseline;
-  gap: 0.65rem;
-  margin-bottom: 1.1rem;
-  font-size: var(--text-small);
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.beat-n {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--accent);
 }
 
 .beat-title {
@@ -959,16 +911,14 @@ html:has(.frame) {
   outline-offset: 3px;
 }
 
-/* phones: each chapter's picture and then its words, one after the other, the words fading in as
-   they arrive (tablets keep the two columns) */
+/* phones: each chapter is still a screen, with its picture first and its words under it, the words
+   fading in as they arrive (tablets keep the two columns) */
 @media (max-width: 739px) {
   .chapter {
     grid-template-columns: minmax(0, 1fr);
+    align-content: center;
     row-gap: 1.4rem;
-  }
-
-  .chapter + .chapter {
-    margin-top: clamp(3rem, 12vw, 4.5rem);
+    padding-block: 5rem 2.5rem;
   }
 
   .chapter-visual,
@@ -977,25 +927,14 @@ html:has(.frame) {
     grid-row: 1;
   }
 
-  .chapter-hold {
-    position: relative;
-    height: auto;
-  }
-
   .chapter-beats,
   .chapter--flip .chapter-beats {
     grid-column: 1;
     grid-row: 2;
   }
 
-  .beat,
-  .beat:first-child,
-  .beat:last-child,
-  .beat:only-child {
-    min-height: 0;
-  }
-
-  .beat-title {
+  .beat-title,
+  .hobbies-title {
     font-size: clamp(1.9rem, 8.4vw, 2.6rem);
   }
 }
@@ -1398,8 +1337,15 @@ html:has(.frame) {
 
 /* ---------------- hobbies: the huge words on the left, the deck of photos on the right ---------------- */
 
-.hobbies-kicker {
-  margin-top: clamp(2.5rem, 6vw, 5rem);
+/* the hobbies' header, as big and bold as the chapters' titles, on the same left edge */
+.hobbies-title {
+  margin: clamp(3rem, 7vw, 6rem) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 4.6vw, 4.3rem);
+  font-weight: var(--weight-display);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: var(--ink);
 }
 
 /* The words take their size from the stage's width (container units), so the widest line (From
@@ -1411,7 +1357,7 @@ html:has(.frame) {
   display: grid;
   grid-template-areas: 'words' 'photos' 'controls';
   container-type: inline-size;
-  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+  margin-top: clamp(1.75rem, 3.5vw, 3rem);
 }
 
 .ghost {

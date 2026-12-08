@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type PointerEvent } from 'react';
+import Image from 'next/image';
 import gsap from 'gsap';
 import { Draggable } from 'gsap/Draggable';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -11,6 +12,7 @@ import { MaskWords, Rise, useInView } from '@/components/motion/Reveal';
 import { SectionTitle } from '@/components/site/Parts';
 import { ArrowButton, Dots, PauseIcon, PlayIcon } from '@/components/ui/ui';
 import { hobbySlides } from '@/lib/content';
+import { sizeOf } from '@/lib/images';
 import { AboutStory } from './AboutStory';
 
 gsap.registerPlugin(ScrollTrigger, Draggable);
@@ -263,9 +265,8 @@ export function About() {
         </div>
         <AboutStory />
 
-        <h3 className="beat-kicker hobbies-kicker">
-          <span className="beat-n">04</span>
-          Hobbies and interests
+        <h3 className="hobbies-title">
+          <MaskWords text="Hobbies & Interests" stagger={90} duration={900} />
         </h3>
         <div ref={stageRef} className="ghost-stage">
           {/* the words, on the left in two lines; they lift in again only when the hobby changes, not
@@ -302,7 +303,15 @@ export function About() {
                     aria-hidden={i !== index}
                   >
                     <figure className="deck-photo" onPointerEnter={soapy(look) && i === index ? (event) => wiggle(event.currentTarget) : undefined}>
-                      <img src={s.image} alt={i === index ? s.alt : ''} loading="lazy" draggable={false} style={{ objectPosition: s.focus }} />
+                      {/* a landscape photo covering a portrait card: drawn about twice the card's width */}
+                      <Image
+                        src={s.image}
+                        alt={i === index ? s.alt : ''}
+                        {...sizeOf(s.image)}
+                        sizes="(min-width: 1024px) 512px, (min-width: 768px) 46vw, 420px"
+                        draggable={false}
+                        style={{ objectPosition: s.focus }}
+                      />
                       {/* frosted, in every look: bending glass over a photo would only make the caption harder to read */}
                       <figcaption className="glass deck-caption">
                         <span className="deck-name">{s.name}</span>

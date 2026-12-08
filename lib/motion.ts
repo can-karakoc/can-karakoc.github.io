@@ -35,6 +35,10 @@ export const motion = {
   /** the aurora behind the greeting: pastel glows drifting slowly, stirred by the cursor, almost no grain */
   aurora: { angle: 38, speed: 0.32, flow: 1.1, silk: 0.18, softness: 1, grainAmount: 0.015, grainSize: 1.1, stir: 0.7 },
 
+  /** on a phone the aurora's colours are spread evenly as soft patches, instead of the wide screen's
+      sweep (which a tall screen turns into stacked bands) */
+  auroraPhone: { type: 'mesh', scale: 0.8 },
+
   /** the deep blue behind the contact card */
   deep: { angle: 120, speed: 0.4, flow: 0.9, silk: 0.35, softness: 1, grainAmount: 0.03, grainSize: 1.2, stir: 0.55 },
 
@@ -69,10 +73,11 @@ export const motion = {
   soap: { buoyancy: 0.012, keep: 0.968, wander: 0.008, pull: 0.05, reach: 340, blow: 0.07, wind: 190, scroll: 0.03, scrollCap: 24, maxSpeed: 18, respawn: [0.8, 2.2] },
 
   /**
-   * The greeting's letters under the cursor: how much taller the nearest one grows, how far the pull
-   * reaches (a share of the type size), and the spring that carries each letter (stiffness, damping).
+   * The greeting's letters under the cursor, in a bell curve (a normal distribution): how much taller
+   * the nearest one grows (1.25 = to 2.25 times its height), how wide the bell is (a share of the type
+   * size; about seven letters move), and the spring that carries each letter (stiffness, damping).
    */
-  stretch: { stretch: 0.42, reach: 0.38, stiffness: 210, damping: 15 },
+  stretch: { stretch: 1.25, reach: 0.95, stiffness: 210, damping: 16 },
 
   /**
    * The glass helix: how fast it turns by itself (radians a second), how much a drag turns it (radians

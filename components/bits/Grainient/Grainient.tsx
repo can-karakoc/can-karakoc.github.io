@@ -1,10 +1,12 @@
 'use client';
 // React Bits "Grainient" (https://reactbits.dev), (c) David Haz, MIT + Commons Clause. Copied by scripts/add-bits.mjs.
+// Local addition: the 'mesh' type (soft glows of the palette's colours spread evenly over the box),
+// used by the phone hero; a fresh copy from the registry would drop it.
 
 import { useEffect, useRef, type CSSProperties, type HTMLAttributes } from 'react';
 import './Grainient.css';
 
-export type GrainientType = 'linear' | 'radial';
+export type GrainientType = 'linear' | 'radial' | 'mesh';
 
 export interface GrainientProps extends Omit<HTMLAttributes<HTMLDivElement>, 'style'> {
   colors?: string[];
@@ -69,7 +71,7 @@ const STIR_STEP = 0.06;
 const TWIRL_LIFE = 2.6;
 const INTRO_SECONDS = 1.6;
 const DEFAULT_COLORS = ['#120f17', '#2a0f0a', '#9a3412', '#f97316', '#fed7aa'];
-const TYPES: Record<string, number> = { linear: 0, radial: 1 };
+const TYPES: Record<string, number> = { linear: 0, radial: 1, mesh: 2 };
 const LIFT = 0.2;
 
 const VERTEX = `#version 300 es
@@ -151,6 +153,37 @@ float coord(vec2 p) {
   return uType == 1 ? 1.0 - length(w) * 1.1 : dot(w, uDir) / uExtent + 0.5;
 }
 
+// mesh (a local addition): a soft glow of one of the palette's colours in every cell of a jittered
+// grid, blended together, so every colour turns up all over the box whatever its shape. The colours
+// go round the palette in a fixed order (3 along a row, 5 down a column), so neighbouring glows always
+// differ and any seven cells in a row hold seven colours. The grid bends with the flow and each glow
+// drifts in its cell; the weights reach zero before the nearest glow outside the 3x3 cells looked
+// at, so the blend has no seams.
+vec3 mesh(vec2 p) {
+  vec2 w = warp(p) / (0.26 * uScale);
+  vec2 cell = floor(w);
+  vec3 sum = vec3(0.0);
+  float total = 0.0;
+  for (int j = -1; j <= 1; j++) {
+    for (int i = -1; i <= 1; i++) {
+      vec2 c = cell + vec2(float(i), float(j));
+      vec2 h = hash2(c + uSeed);
+      vec2 centre = c + 0.5 + 0.25 * vec2(sin(uTime * 0.5 + h.x * 6.2832), cos(uTime * 0.43 + h.y * 6.2832));
+      vec2 d = w - centre;
+      float k = max(0.0, 1.0 - dot(d, d) / 1.44);
+      float weight = k * k * k;
+      int index = int(mod(c.x * 3.0 + c.y * 5.0, float(uCount)));
+      vec3 colour = uRamp[0];
+      for (int n = 0; n < 8; n++) {
+        if (n == index) colour = uRamp[n];
+      }
+      sum += colour * weight;
+      total += weight;
+    }
+  }
+  return sum / max(total, 1e-4);
+}
+
 vec3 labToRgb(vec3 lab) {
   float l = lab.x + 0.3963377774 * lab.y + 0.2158037573 * lab.z;
   float m = lab.x - 0.1055613458 * lab.y - 0.0638541728 * lab.z;
@@ -187,36 +220,41 @@ void main() {
     float s = sin(a);
     p = uTwirl[i].xy + mat2(c, -s, s, c) * d;
   }
-  float raw = coord(p);
-  float s = raw;
-  if (uBands > 1.0) {
-    s *= uBands;
-    float cycle = floor(s);
-    s = fract(s);
-    if (mod(cycle, 2.0) > 0.5) s = 1.0 - s;
-  }
-  s = clamp(s, 0.0, 1.0);
-  float scaled = s * float(uCount - 1);
-  int index = int(min(floor(scaled), float(uCount - 2)));
-  float f = scaled - float(index);
-  float edge = max(uSoftness * 0.5, fwidth(scaled) * 0.75);
-  float shaped = smoothstep(0.5 - edge, 0.5 + edge, f);
-  vec3 from = uRamp[0];
-  vec3 to = uRamp[1];
-  for (int i = 0; i < 7; i++) {
-    if (i == index) {
-      from = uRamp[i];
-      to = uRamp[i + 1];
+  vec3 lab;
+  if (uType == 2) {
+    lab = mesh(p);
+  } else {
+    float raw = coord(p);
+    float s = raw;
+    if (uBands > 1.0) {
+      s *= uBands;
+      float cycle = floor(s);
+      s = fract(s);
+      if (mod(cycle, 2.0) > 0.5) s = 1.0 - s;
     }
-  }
-  vec3 lab = mix(from, to, shaped);
-  if (uSilk > 0.0) {
-    vec2 grad = vec2(coord(p + vec2(0.004, 0.0)) - raw, coord(p + vec2(0.0, 0.004)) - raw) / 0.004;
-    vec2 slope = grad * sin(3.14159265 * clamp(raw, 0.0, 1.0) * uBands) * uSilk * 4.0;
-    vec3 normal = normalize(vec3(-slope, 1.0));
-    vec3 light = normalize(vec3(-uDir.y, uDir.x, 1.2));
-    float diffuse = dot(normal, light) - light.z;
-    lab = uRamp[0] + (lab - uRamp[0]) * (1.0 + (diffuse * 0.35 + max(diffuse, 0.0) * diffuse * 0.6) * uSilk);
+    s = clamp(s, 0.0, 1.0);
+    float scaled = s * float(uCount - 1);
+    int index = int(min(floor(scaled), float(uCount - 2)));
+    float f = scaled - float(index);
+    float edge = max(uSoftness * 0.5, fwidth(scaled) * 0.75);
+    float shaped = smoothstep(0.5 - edge, 0.5 + edge, f);
+    vec3 from = uRamp[0];
+    vec3 to = uRamp[1];
+    for (int i = 0; i < 7; i++) {
+      if (i == index) {
+        from = uRamp[i];
+        to = uRamp[i + 1];
+      }
+    }
+    lab = mix(from, to, shaped);
+    if (uSilk > 0.0) {
+      vec2 grad = vec2(coord(p + vec2(0.004, 0.0)) - raw, coord(p + vec2(0.0, 0.004)) - raw) / 0.004;
+      vec2 slope = grad * sin(3.14159265 * clamp(raw, 0.0, 1.0) * uBands) * uSilk * 4.0;
+      vec3 normal = normalize(vec3(-slope, 1.0));
+      vec3 light = normalize(vec3(-uDir.y, uDir.x, 1.2));
+      float diffuse = dot(normal, light) - light.z;
+      lab = uRamp[0] + (lab - uRamp[0]) * (1.0 + (diffuse * 0.35 + max(diffuse, 0.0) * diffuse * 0.6) * uSilk);
+    }
   }
   lab = mix(uRamp[0], lab, smoothstep(0.0, 1.0, uReveal * 1.5 - length(vUv - 0.5) * 0.6));
   lab.x = (lab.x - 0.55) * uContrast + 0.55;

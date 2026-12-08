@@ -1,11 +1,13 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
+import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import GlassSurface from '@/components/bits/GlassSurface/GlassSurface';
 import { useLenis } from '@/components/scroll/SmoothScroll';
 import { useShell } from '@/components/shell/Shell';
+import { sizeOf } from '@/lib/images';
 import { motion } from '@/lib/motion';
 import './liquid.css';
 
@@ -441,7 +443,7 @@ export function Loupe({ src, size = motion.loupe.size, zoom = motion.loupe.zoom 
 
   return (
     <span ref={lens} className="loupe" style={{ width: size, height: size }} aria-hidden="true">
-      <img ref={pic} className="loupe-img" src={src} alt="" draggable={false} />
+      <Image ref={pic} className="loupe-img" src={src} alt="" {...sizeOf(src)} sizes={`${Math.round(560 * zoom)}px`} draggable={false} />
       <span className="loupe-glass" data-glint />
     </span>
   );

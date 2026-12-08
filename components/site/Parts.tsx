@@ -8,6 +8,7 @@ import TiltedCard from '@/components/bits/TiltedCard/TiltedCard';
 import AccordionGallery from '@/components/bits/AccordionGallery/AccordionGallery';
 import LogoLoop from '@/components/bits/LogoLoop/LogoLoop';
 import { about, contact, featured, greeting, intro, more, palette, type WorkItem } from '@/lib/content';
+import { resized } from '@/lib/images';
 import { motion } from '@/lib/motion';
 import './site.css';
 
@@ -81,7 +82,7 @@ export function WorkGrid() {
         const body = (
           <>
             <TiltedCard
-              imageSrc={item.image!}
+              imageSrc={resized(item.image!, 400)}
               altText={`${item.title}, a screenshot`}
               captionText={item.title}
               containerHeight="240px"
@@ -119,7 +120,7 @@ export function WorkGrid() {
 export function WorkAccordion() {
   return (
     <AccordionGallery
-      items={featured.map((item) => ({ image: item.image!, label: item.title, link: item.href, alt: `${item.title}, a screenshot` }))}
+      items={featured.map((item) => ({ image: resized(item.image!, 600), label: item.title, link: item.href, alt: `${item.title}, a screenshot` }))}
       defaultIndex={0}
       height={420}
       radius={14}

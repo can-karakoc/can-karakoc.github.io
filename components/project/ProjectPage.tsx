@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -18,6 +19,7 @@ import { Shell, useShell } from '@/components/shell/Shell';
 import { ArrowIcon, GoArrow, PillButton } from '@/components/ui/ui';
 import { ProjectArt } from '@/components/work/ProjectArt';
 import { allWork, type WorkItem } from '@/lib/content';
+import { sizeOf } from '@/lib/images';
 import { motion } from '@/lib/motion';
 import { projects, type Project } from '@/lib/projectsData';
 import '@/components/home/home.css';
@@ -192,7 +194,13 @@ function Gallery({ project, item }: { project: Project; item: WorkItem }) {
             {shots.map((shot, i) => (
               <li key={shot.src} className="shot">
                 <div className="shot-frame">
-                  <BrowserFrame item={item} src={shot.src} alt={shot.description || `${project.title}, view ${i + 1}`} eager={i === 0} />
+                  <BrowserFrame
+                    item={item}
+                    src={shot.src}
+                    alt={shot.description || `${project.title}, view ${i + 1}`}
+                    eager={i === 0}
+                    sizes="(min-width: 1280px) 1084px, 84vw"
+                  />
                 </div>
                 {shot.description && (
                   <p className="shot-caption">
@@ -270,11 +278,15 @@ function Details({ project }: { project: Project }) {
   );
 }
 
-/** the cover of another project: its screenshot, or its drawing */
-function Thumb({ project }: { project: Project }) {
+/** the cover of another project: its screenshot (sized for the card it is in), or its drawing */
+function Thumb({ project, big }: { project: Project; big: boolean }) {
   return (
     <span className="next-thumb">
-      {project.screenshot ? <img src={project.screenshot} alt="" loading="lazy" /> : <ProjectArt kind={project.mockup ?? 'paper'} id={`thumb-${project.id}`} />}
+      {project.screenshot ? (
+        <Image src={project.screenshot} alt="" {...sizeOf(project.screenshot)} sizes={big ? '(min-width: 900px) 56vw, 84vw' : '(min-width: 900px) 34vw, 84vw'} />
+      ) : (
+        <ProjectArt kind={project.mockup ?? 'paper'} id={`thumb-${project.id}`} />
+      )}
     </span>
   );
 }
@@ -284,7 +296,7 @@ function OnwardCard({ project, label, big = false }: { project: Project; label: 
   const item = allWork.find((w) => w.id === project.id) as WorkItem;
   return (
     <Link ref={tilt} className={`next-card${big ? ' next-card--big' : ''}`} href={`/projects/${project.id}`}>
-      <Thumb project={project} />
+      <Thumb project={project} big={big} />
       <span className="next-text">
         <span className="next-label">{label}</span>
         <span className="next-title">{project.title}</span>

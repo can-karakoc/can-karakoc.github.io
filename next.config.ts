@@ -1,16 +1,13 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  // Recommended: Deploy to Vercel for optimal Next.js features
-  // Vercel provides: automatic optimization, edge functions, image optimization, ISR
+  // no "X-Powered-By: Next.js" header on every response
+  poweredByHeader: false,
 
-  // For GitHub Pages static deployment (if needed), uncomment:
-  // output: 'export',
-  // images: { unoptimized: true },
-
-  // Image domains (if using external images)
   images: {
-    domains: [],
+    // next/image offers every screenshot and photo at the width it is shown, as AVIF where the
+    // browser takes it and WebP otherwise. On Vercel each size is made once and cached at the edge.
+    formats: ['image/avif', 'image/webp'],
   },
 };
 

@@ -68,14 +68,12 @@ export interface StoryBeat {
 
 export interface StoryChapter {
   id: 'education' | 'interests' | 'design';
-  label: string;
   beats: StoryBeat[];
 }
 
 export const aboutStory: StoryChapter[] = [
   {
     id: 'education',
-    label: 'Education',
     beats: [
       {
         title: 'UC Berkeley, Class of 2025.',
@@ -85,7 +83,6 @@ export const aboutStory: StoryChapter[] = [
   },
   {
     id: 'interests',
-    label: 'What I’m interested in',
     beats: [
       {
         title: 'Machine learning × biology.',
@@ -95,7 +92,6 @@ export const aboutStory: StoryChapter[] = [
   },
   {
     id: 'design',
-    label: 'Product design',
     beats: [
       {
         title: 'Human-centered design.',

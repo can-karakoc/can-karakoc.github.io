@@ -1,0 +1,37 @@
+// Written by scripts/media-sizes.mjs: run `node scripts/media-sizes.mjs` after adding, replacing or
+// removing an image in public/. lib/images.ts reads it.
+
+/** the width and height of each image in public/, by its address on the site */
+export const MEDIA: Record<string, readonly [number, number]> = {
+  '/embedding-cache.png': [1998, 1093],
+  '/embedding-compare.png': [1998, 1093],
+  '/embedding-search.png': [1998, 1093],
+  '/gtm-funnel.png': [3024, 1652],
+  '/gtm-operators.png': [3024, 1652],
+  '/gtm-overview.png': [3024, 1652],
+  '/gtm-smartlead.png': [3024, 1652],
+  '/photos/beach.jpg': [3637, 2433],
+  '/photos/coast1.jpg': [3637, 2433],
+  '/photos/coast2.jpg': [3637, 2433],
+  '/photos/coast3.jpg': [3637, 2433],
+  '/photos/istanbul1.jpg': [3090, 2048],
+  '/photos/istanbul2.jpg': [3090, 2048],
+  '/photos/london.jpg': [3090, 2048],
+  '/photos/parthenon.jpg': [3090, 2048],
+  '/photos/profile.jpg': [1600, 1200],
+  '/photos/web/beach-print.webp': [1100, 736],
+  '/photos/web/coast1-print.webp': [1100, 736],
+  '/photos/web/coast2-print.webp': [1100, 736],
+  '/photos/web/grad-garden.webp': [768, 1024],
+  '/photos/web/istanbul1-print.webp': [1100, 729],
+  '/photos/web/istanbul2-print.webp': [1100, 729],
+  '/photos/web/london-print.webp': [1100, 729],
+  '/photos/web/parthenon-print.webp': [1100, 729],
+  '/protein-chains.png': [1998, 1093],
+  '/protein-dark.png': [1998, 1093],
+  '/protein-embedding-workbench.png': [3024, 1642],
+  '/protein-interaction-explorer.png': [3024, 1642],
+  '/protein-ligands.png': [1998, 1093],
+  '/protein-sequence.png': [1998, 1093],
+  '/vanta/noise.png': [256, 256],
+};

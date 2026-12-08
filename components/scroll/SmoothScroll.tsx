@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
-import Lenis from 'lenis';
+import Lenis, { type VirtualScrollData } from 'lenis';
 import 'lenis/dist/lenis.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -15,6 +15,25 @@ const LenisContext = createContext<Lenis | null>(null);
 export const useLenis = () => useContext(LenisContext);
 
 /**
+ * Something that sees each wheel and touch event before Lenis does. Returning false keeps the event
+ * from Lenis (and the filter then decides whether the page may scroll natively: preventDefault).
+ */
+export type ScrollFilter = (data: VirtualScrollData) => boolean;
+
+const filters = new Set<ScrollFilter>();
+
+/** while the calling component is on the page, `filter` sees every wheel and touch event first */
+export function useScrollFilter(filter: ScrollFilter | null) {
+  useEffect(() => {
+    if (!filter) return;
+    filters.add(filter);
+    return () => {
+      filters.delete(filter);
+    };
+  }, [filter]);
+}
+
+/**
  * One Lenis instance for the whole site, driven by GSAP's ticker and telling ScrollTrigger every
  * time it moves, so the scroll, every scroll-linked animation and the backgrounds advance on the
  * same frame. Lenis honours prefers-reduced-motion by itself (no smoothing, instant jumps) and
@@ -25,7 +44,12 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    const instance = new Lenis({ autoRaf: false, duration: 1.1, anchors: { offset: -16 } });
+    const instance = new Lenis({
+      autoRaf: false,
+      duration: 1.1,
+      anchors: { offset: -16 },
+      virtualScroll: (data) => [...filters].every((filter) => filter(data)),
+    });
     const off = instance.on('scroll', ScrollTrigger.update);
     const tick = (time: number) => instance.raf(time * 1000);
     gsap.ticker.add(tick);
