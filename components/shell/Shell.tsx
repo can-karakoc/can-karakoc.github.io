@@ -285,12 +285,14 @@ function Loader({ onDone }: { onDone: () => void }) {
 /* ---------------- the contact pop-up ---------------- */
 
 /**
- * A short form that hands the note to the visitor's own email app (a mailto link), so nothing is
- * sent anywhere behind their back and nothing can get lost in a form service.
+ * A short form that sends the note straight to Can's inbox through /api/contact,
+ * without opening the visitor's email app.
  */
 function ContactModal() {
   const { contactOpen, closeContact } = useShell();
-  const [handedOff, setHandedOff] = useState<string | null>(null);
+  const [sentTo, setSentTo] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
 
@@ -300,22 +302,39 @@ function ContactModal() {
       return () => clearTimeout(t);
     }
     const t = window.setTimeout(() => {
-      setHandedOff(null);
+      setSentTo(null);
+      setError(null);
       formRef.current?.reset();
     }, 350);
     return () => clearTimeout(t);
   }, [contactOpen]);
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (sending) return;
     const data = new FormData(event.currentTarget);
     const name = String(data.get('name') ?? '').trim();
-    const email = String(data.get('email') ?? '').trim();
-    const note = String(data.get('note') ?? '').trim();
-    const subject = name ? `Hello from ${name}` : 'Hello from your site';
-    const body = [note, '', [name, email && `(${email})`].filter(Boolean).join(' ')].join('\n').trim();
-    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setHandedOff(name.split(/\s+/)[0] || 'there');
+    setSending(true);
+    setError(null);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email: String(data.get('email') ?? '').trim(),
+          note: String(data.get('note') ?? '').trim(),
+          company: String(data.get('company') ?? ''),
+        }),
+      });
+      const result = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) throw new Error(result.error || 'The message couldn’t be sent. Please try again.');
+      setSentTo(name.split(/\s+/)[0] || 'there');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'The message couldn’t be sent. Please try again.');
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -326,22 +345,19 @@ function ContactModal() {
           <div>
             <Eyebrow>Get in touch</Eyebrow>
             <h2 id="contact-title" className="modal-title">
-              <MaskLines lines={['Say', 'hello']} play={contactOpen} stagger={90} duration={800} />
+              <MaskLines lines={['Say hello']} play={contactOpen} stagger={90} duration={800} />
             </h2>
           </div>
           <CloseButton onClick={closeContact} label="Close" />
         </div>
 
-        {handedOff ? (
+        {sentTo ? (
           <div className="modal-done">
             <span className="modal-check">
               <CheckIcon />
             </span>
-            <p className="modal-done-title">Over to your email app</p>
-            <p className="modal-done-text">
-              Thanks, {handedOff}. Your note should be open in a new email, ready to send. If nothing opened, write to{' '}
-              <a href={`mailto:${contact.email}`}>{contact.email}</a>.
-            </p>
+            <p className="modal-done-title">Message sent</p>
+            <p className="modal-done-text">Thanks, {sentTo}. Your note is on its way and I’ll get back to you soon.</p>
             <PillButton variant="solid" arrow={false} onClick={closeContact}>
               Done
             </PillButton>
@@ -360,11 +376,21 @@ function ContactModal() {
               <span className="field-label">What’s on your mind?</span>
               <textarea name="note" rows={4} placeholder="A role, a project, a question about one of the tools…" required />
             </label>
+            <label className="field-trap" aria-hidden="true">
+              Company
+              <input name="company" type="text" tabIndex={-1} autoComplete="off" />
+            </label>
             <div className="modal-actions">
-              <PillButton type="submit" variant="solid">
-                Continue in email
+              <PillButton type="submit" variant="solid" disabled={sending}>
+                {sending ? 'Sending…' : 'Send message'}
               </PillButton>
-              <p className="modal-hint">Opens your email app with this filled in.</p>
+              {error ? (
+                <p className="modal-hint modal-error" role="alert">
+                  {error} Or write to <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+                </p>
+              ) : (
+                <p className="modal-hint">Goes straight to my inbox.</p>
+              )}
             </div>
           </form>
         )}

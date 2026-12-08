@@ -226,6 +226,13 @@ html:is([data-look='liquid'], [data-look='mix']) .loader::before {
   font-weight: var(--weight-display);
   letter-spacing: -0.04em;
   color: var(--ink);
+  white-space: nowrap;
+}
+
+/* the tight line height leaves the "y" short of room inside the reveal mask */
+.modal-title .mask-box {
+  padding-bottom: 0.24em;
+  margin-bottom: -0.24em;
 }
 
 .modal-form {
@@ -286,6 +293,22 @@ html:is([data-look='liquid'], [data-look='mix']) .loader::before {
 .modal-hint {
   font-size: var(--text-small);
   color: var(--ink-soft);
+}
+
+.modal-error {
+  color: #b42318;
+}
+
+.modal-error a {
+  color: inherit;
+}
+
+.field-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 .modal-done {

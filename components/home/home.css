@@ -1669,7 +1669,6 @@ html:has(.frame) {
   flex-direction: column;
   gap: 1.5rem;
   padding-bottom: clamp(1.5rem, 5svh, 3.5rem);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 @media (min-width: 640px) {
@@ -1699,7 +1698,9 @@ html:has(.frame) {
   }
 }
 
+/* the spare height goes above the columns, so they sit on the © row rather than floating mid-card */
 .foot-cols {
+  margin-top: auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(1.25rem, 3.5svh, 2.5rem) 1.5rem;
@@ -1787,7 +1788,6 @@ html:has(.frame) {
   flex-direction: column;
   gap: 0.5rem 1.25rem;
   padding-top: clamp(1rem, 3svh, 2rem);
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
   font-size: var(--text-small);
   color: rgba(255, 255, 255, 0.72);
 }
