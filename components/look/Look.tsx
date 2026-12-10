@@ -73,7 +73,11 @@ export function LookProvider({ children }: { children: ReactNode }) {
     return () => cancelAnimationFrame(id);
   }, [look]);
 
-  useEffect(
+  // leaving the page clears it, as a layout effect: going from one page to another, React runs the
+  // leaving page's layout cleanups before the arriving page's layout effects, so the arriving page's
+  // look stands (a passive cleanup would run after it and wipe it, and the in-card header would show
+  // under the floating one)
+  useLayoutEffect(
     () => () => {
       delete document.documentElement.dataset.look;
     },
