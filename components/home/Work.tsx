@@ -31,19 +31,22 @@ const CARD_SIZES = '(min-width: 1024px) 31vw, (min-width: 768px) 320px, 84vw';
 
 /**
  * The current site's browser frame: three dots, an address, the screenshot. The screenshot comes
- * through next/image, at the width it shows on this screen (`sizes`) rather than in full.
+ * through next/image, at the width it shows on this screen (`sizes`) rather than in full; `preload`
+ * fetches it first, for one that opens a page.
  */
 export function BrowserFrame({
   item,
   src,
   alt,
   eager = false,
+  preload = false,
   sizes = CARD_SIZES,
 }: {
   item: { href?: string };
   src: string;
   alt: string;
   eager?: boolean;
+  preload?: boolean;
   sizes?: string;
 }) {
   return (
@@ -54,7 +57,15 @@ export function BrowserFrame({
         <span className="tl tl-g" />
         <span className="browser-url">{hostOf(item)}</span>
       </div>
-      <Image className="browser-shot" src={src} alt={alt} {...sizeOf(src)} sizes={sizes} loading={eager ? 'eager' : 'lazy'} draggable={false} />
+      <Image
+        className="browser-shot"
+        src={src}
+        alt={alt}
+        {...sizeOf(src)}
+        sizes={sizes}
+        {...(preload ? { preload: true } : { loading: eager ? ('eager' as const) : ('lazy' as const) })}
+        draggable={false}
+      />
     </div>
   );
 }

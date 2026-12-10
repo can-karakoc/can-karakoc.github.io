@@ -74,8 +74,7 @@ function Body({ id }: { id: string }) {
       <SplashProvider enabled={soapy(look)} everyClick={look === 'bubbles'}>
         <main className="frame">
           <Opening project={project} item={item} />
-          <Gallery project={project} item={item} />
-          <Details project={project} />
+          <Story project={project} item={item} />
           <Onward prev={prev} next={next} />
           <ContactCard />
         </main>
@@ -90,7 +89,11 @@ function Body({ id }: { id: string }) {
   );
 }
 
-/** the opening card: back to the work, the kind and year, the name, what it is, and the facts */
+/**
+ * The opening card: back to the work, the kind and year, the name and what it is, with the project's
+ * main picture beside them (on a phone, between the way back and the name), and the facts along the
+ * bottom.
+ */
 function Opening({ project, item }: { project: Project; item: WorkItem }) {
   const { ready } = useShell();
   const look = useLook();
@@ -107,22 +110,27 @@ function Opening({ project, item }: { project: Project; item: WorkItem }) {
       <Aurora bubbles={look === 'aero'} />
       <SiteHeader />
       <div className="project-hero-inner">
-        <Rise gate={ready} y={16}>
+        <Rise gate={ready} y={16} className="project-back-slot">
           <Link className="project-back" href="/#work">
             <ArrowIcon className="icon project-back-arrow" />
             All work
           </Link>
         </Rise>
-        <Rise gate={ready} delay={120} y={16}>
-          <p className="project-kind">
-            {item.kind} · {item.year}
-          </p>
-        </Rise>
-        <h1 id="project-title" className="project-title">
-          <MaskWords text={project.title} play={ready} stagger={110} duration={1000} delay={150} />
-        </h1>
-        <Rise gate={ready} delay={420} y={20}>
-          <p className="project-lead">{project.description}</p>
+        <div className="project-words">
+          <Rise gate={ready} delay={120} y={16}>
+            <p className="project-kind">
+              {item.kind} · {item.year}
+            </p>
+          </Rise>
+          <h1 id="project-title" className="project-title">
+            <MaskWords text={project.title} play={ready} stagger={110} duration={1000} delay={150} />
+          </h1>
+          <Rise gate={ready} delay={420} y={20}>
+            <p className="project-lead">{project.description}</p>
+          </Rise>
+        </div>
+        <Rise gate={ready} delay={300} y={36} className="project-cover-slot">
+          <Cover project={project} item={item} />
         </Rise>
         <Rise gate={ready} delay={560} y={20} className="project-bar">
           <dl className="project-facts">
@@ -153,16 +161,71 @@ function Opening({ project, item }: { project: Project; item: WorkItem }) {
   );
 }
 
+/** the cover's width: beside the words on a computer (44% of the screen, as measured), the card's width on a phone */
+const COVER_SIZES = '(min-width: 960px) 44vw, 90vw';
+
+/** the other screenshots' width, in the right-hand column on a computer (46% of the screen) */
+const SHOT_SIZES = '(min-width: 960px) 46vw, 88vw';
+
+/** how far below the top of the screen the words stand while the screenshots scroll past (rem), clear of the floating nav */
+const PIN = 6.5;
+
 /**
- * The screenshots, one after another in browser frames with their captions; each tips up from a
- * slight lean as it scrolls into view. A project without screenshots shows its drawn cover instead.
+ * The project's main picture, in the opening card: its screenshot in a browser frame, or its
+ * drawing. On a computer it leans back a little, like a screen on a desk, and toward the cursor.
  */
-function Gallery({ project, item }: { project: Project; item: WorkItem }) {
+function Cover({ project, item }: { project: Project; item: WorkItem }) {
+  const tilt = useTilt<HTMLDivElement>({ tilt: 4, follow: 6, lift: 1.015 });
+  return (
+    <div ref={tilt} className="project-cover">
+      {project.screenshot ? (
+        <div className="shot-frame project-cover-frame">
+          <BrowserFrame item={item} src={project.screenshot} alt={`${project.title}, the main screen`} preload sizes={COVER_SIZES} />
+        </div>
+      ) : (
+        <div className="shot-frame shot-frame--art project-cover-frame">
+          <ProjectArt kind={project.mockup ?? 'paper'} id={`cover-${project.id}`} title={`${project.title}, an illustration`} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * What I did and what it was built with, beside the project's other screenshots. On a computer the
+ * words hold still on the left while the screenshots scroll past on the right: under the nav when
+ * they all fit on the screen, or else once their end has come into view (so every line is read);
+ * each screenshot tips up from a slight lean as it comes into view. Without more screenshots, the
+ * tools stand beside the list.
+ */
+function Story({ project, item }: { project: Project; item: WorkItem }) {
   const root = useRef<HTMLElement>(null);
-  const shots = [
-    ...(project.screenshot ? [{ src: project.screenshot, description: 'Main interface' }] : []),
-    ...(project.details?.images ?? []).map((img) => (typeof img === 'string' ? { src: img, description: '' } : img)),
-  ];
+  const words = useRef<HTMLDivElement>(null);
+  const d = project.details;
+  const highlights = d?.highlights ?? [];
+  const tech = d?.tech ?? [];
+  const shots = (d?.images ?? []).map((img) => (typeof img === 'string' ? { src: img, description: '' } : img));
+  const hasShots = shots.length > 0;
+
+  // where the words hold still: under the floating nav if they fit above the screen's foot, or else
+  // with their end just above it
+  useEffect(() => {
+    const el = words.current;
+    if (!el || !hasShots) return;
+    const check = () => {
+      const top = PIN * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const foot = window.innerHeight - 24 - el.offsetHeight;
+      el.style.setProperty('--pin-top', `${Math.round(Math.min(top, foot))}px`);
+    };
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(el);
+    window.addEventListener('resize', check);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', check);
+    };
+  }, [hasShots]);
 
   useEffect(() => {
     const el = root.current;
@@ -186,21 +249,47 @@ function Gallery({ project, item }: { project: Project; item: WorkItem }) {
     return () => mm.revert();
   }, []);
 
+  if (!highlights.length && !tech.length && !hasShots) return null;
   return (
-    <section ref={root} className="card project-gallery" aria-label="Screenshots">
-      <div className="card-inner">
-        {shots.length ? (
-          <ol className="shots">
+    <section ref={root} className={`card project-story${hasShots ? ' has-shots' : ''}`} aria-labelledby="story-title">
+      <div className="card-inner story-grid">
+        <div ref={words} className="story-words">
+          <h2 id="story-title" className="details-title">
+            What I did
+          </h2>
+          {highlights.length > 0 && (
+            <ol className="highlights">
+              {highlights.map((h, i) => (
+                <li key={h}>
+                  <Rise delay={i * 70} y={18} className="highlight">
+                    <span className="highlight-n">{String(i + 1).padStart(2, '0')}</span>
+                    <span>{h}</span>
+                  </Rise>
+                </li>
+              ))}
+            </ol>
+          )}
+          {tech.length > 0 && (
+            <div className="story-tech">
+              <h3>Built with</h3>
+              <ul className="chips">
+                {tech.map((t, i) => (
+                  <li key={t}>
+                    <Rise delay={i * 45} y={10} scale={0.9}>
+                      <span className="chip">{t}</span>
+                    </Rise>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+        {hasShots && (
+          <ol className="shots story-shots" aria-label="Screenshots">
             {shots.map((shot, i) => (
               <li key={shot.src} className="shot">
                 <div className="shot-frame">
-                  <BrowserFrame
-                    item={item}
-                    src={shot.src}
-                    alt={shot.description || `${project.title}, view ${i + 1}`}
-                    eager={i === 0}
-                    sizes="(min-width: 1280px) 1084px, 84vw"
-                  />
+                  <BrowserFrame item={item} src={shot.src} alt={shot.description || `${project.title}, view ${i + 1}`} sizes={SHOT_SIZES} />
                 </div>
                 {shot.description && (
                   <p className="shot-caption">
@@ -211,68 +300,7 @@ function Gallery({ project, item }: { project: Project; item: WorkItem }) {
               </li>
             ))}
           </ol>
-        ) : (
-          <div className="shot">
-            <div className="shot-frame shot-frame--art">
-              <ProjectArt kind={project.mockup ?? 'paper'} id={`page-${project.id}`} title={`${project.title}, an illustration`} />
-            </div>
-          </div>
         )}
-      </div>
-    </section>
-  );
-}
-
-/** what I did, as a numbered list, beside the tools it was built with */
-function Details({ project }: { project: Project }) {
-  const d = project.details;
-  if (!d?.highlights?.length && !d?.tech?.length) return null;
-  return (
-    <section className="card project-details" aria-labelledby="details-title">
-      <div className="card-inner details-grid">
-        <div>
-          <h2 id="details-title" className="details-title">
-            What I did
-          </h2>
-          <ol className="highlights">
-            {d?.highlights?.map((h, i) => (
-              <li key={h}>
-                <Rise delay={i * 70} y={18} className="highlight">
-                  <span className="highlight-n">{String(i + 1).padStart(2, '0')}</span>
-                  <span>{h}</span>
-                </Rise>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <aside className="details-side">
-          {d?.tech?.length ? (
-            <div className="side-block">
-              <h3>Built with</h3>
-              <ul className="chips">
-                {d.tech.map((t, i) => (
-                  <li key={t}>
-                    <Rise delay={i * 45} y={10} scale={0.9}>
-                      <span className="chip">{t}</span>
-                    </Rise>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-          {d?.role && (
-            <div className="side-block">
-              <h3>Role</h3>
-              <p>{d.role}</p>
-            </div>
-          )}
-          {project.timeline && (
-            <div className="side-block">
-              <h3>When</h3>
-              <p>{project.timeline}</p>
-            </div>
-          )}
-        </aside>
       </div>
     </section>
   );
