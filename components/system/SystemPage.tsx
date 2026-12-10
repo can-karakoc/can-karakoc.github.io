@@ -323,6 +323,7 @@ const PRESETS: { name: keyof typeof motion; what: string }[] = [
   { name: 'title', what: 'section titles, as they scroll in' },
   { name: 'reveal', what: 'the about paragraph, as it scrolls in' },
   { name: 'card', what: 'project cards, under the pointer' },
+  { name: 'cover', what: 'a project’s main picture, turning to face the cursor' },
   { name: 'chapter', what: 'when a section’s palette takes over' },
   { name: 'aurora', what: 'the aurora behind the greeting' },
   { name: 'auroraPhone', what: 'the aurora on a phone: its colours as soft patches spread evenly' },

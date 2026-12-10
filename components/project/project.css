@@ -14,68 +14,87 @@ html:is([data-look='liquid'], [data-look='mix']) .project-hero > .site-header {
   visibility: hidden;
 }
 
-/* the way back, the words, the project's main picture and the facts: on a phone one after another,
-   the picture after the way back; on a computer the picture stands beside the words, with the facts
-   across the foot */
+/* the way back, the words, the project's main picture and the facts, centred in the card below the
+   nav (the header above keeps the nav's room, so the same space above and below centres them under
+   it). On a phone they come one after another, the picture between the way back and the name: the
+   words' parts join the grid for that. On a computer the words and the picture stand side by side,
+   centred on each other, with the facts below. */
 .project-hero-inner {
   position: relative;
   z-index: 2;
   display: grid;
   flex: 1;
-  grid-template-areas: 'back' 'cover' 'words' 'bar';
   grid-template-columns: minmax(0, 1fr);
-  align-content: end;
-  gap: 1.75rem;
-  padding: 2.5rem var(--card-x) clamp(2rem, 5vw, 3.5rem);
-}
-
-.project-back-slot {
-  grid-area: back;
-  justify-self: start;
+  align-content: center;
+  gap: 1.25rem;
+  padding: clamp(2.5rem, 5vw, 3.5rem) var(--card-x);
 }
 
 .project-words {
-  grid-area: words;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.25rem;
+  display: contents;
 }
 
-.project-cover-slot {
-  grid-area: cover;
+.project-back-slot {
+  justify-self: start;
 }
 
 /* the main picture: the screenshot in its browser frame, or the drawing (the frame's look is the
-   screenshots' own, below) */
+   screenshots' own, below); its width is the measure for the frame's perspective */
 .project-cover {
   position: relative;
+  container-type: inline-size;
+}
+
+@media (max-width: 959px) {
+  .project-cover-slot {
+    order: 1;
+    margin-block: 0.5rem;
+  }
+
+  .project-words > :not(.project-back-slot) {
+    order: 2;
+  }
+
+  .project-bar {
+    order: 3;
+    margin-top: 0.75rem;
+  }
 }
 
 @media (min-width: 960px) {
   .project-hero-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
     grid-template-areas:
-      'back cover'
       'words cover'
       'bar bar';
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
-    align-items: end;
+    align-items: center;
     column-gap: clamp(2.5rem, 5vw, 5.5rem);
-    row-gap: 1.25rem;
+    row-gap: clamp(2.25rem, 3.5vw, 3rem);
   }
 
-  .project-bar {
-    margin-top: 1.5rem;
+  .project-words {
+    grid-area: words;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
   }
 
   .project-cover-slot {
-    align-self: center;
+    grid-area: cover;
   }
 
-  /* leaning back a little, like a screen on a desk (the cursor tilts the whole cover on top) */
+  .project-bar {
+    grid-area: bar;
+  }
+
+  /* leaning back a little and toward the words, like a screen on a desk (the same as
+     motion.cover.rest); with a mouse it turns to face the cursor instead (useLookAt sets the angles).
+     The perspective grows with the picture (about 2.9 times its width), so a wide screen's bigger
+     picture leans just as much and its near edge stays inside the card */
   .project-cover-frame {
-    transform: perspective(1600px) rotateY(-9deg) rotateX(4deg);
-    transform-origin: 40% 50%;
+    transform: perspective(290cqw) translate3d(var(--look-dx, 0px), var(--look-dy, 0px), 0) rotateY(var(--look-y, -9deg))
+      rotateX(var(--look-x, 4deg));
   }
 }
 
@@ -141,15 +160,11 @@ html:is([data-look='liquid'], [data-look='mix']) .project-hero > .site-header {
 }
 
 .project-bar {
-  grid-area: bar;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem 2rem;
-  margin-top: 0.75rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
 }
 
 .project-facts {

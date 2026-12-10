@@ -14,6 +14,7 @@ import { BrowserFrame } from '@/components/home/Work';
 import { LiquidNav, useCursorLight } from '@/components/liquid/Liquid';
 import { glassy, LookProvider, soapy, useLook } from '@/components/look/Look';
 import { MaskWords, Rise } from '@/components/motion/Reveal';
+import { useLookAt } from '@/components/motion/useLookAt';
 import { useTilt } from '@/components/motion/useTilt';
 import { Shell, useShell } from '@/components/shell/Shell';
 import { ArrowIcon, GoArrow, PillButton } from '@/components/ui/ui';
@@ -46,8 +47,8 @@ function linkLabel(href: string) {
  * A project's own page, after the current site's: what it is, the screenshots, what I did and with
  * which tools, and the way on to the next project, closing on the contact card. It wears the home
  * page's look (the floating glass header, the aurora, the bubbles) and its motion: the title lifts
- * out of its mask, the screenshots tip up into place as they scroll in (GSAP ScrollTrigger), and the
- * next project's card leans toward the cursor.
+ * out of its mask, the main picture turns to face the cursor, the screenshots tip up into place as
+ * they scroll in (GSAP ScrollTrigger), and the next project's card leans toward the cursor.
  */
 export function ProjectPage({ id }: { id: string }) {
   return (
@@ -91,8 +92,8 @@ function Body({ id }: { id: string }) {
 
 /**
  * The opening card: back to the work, the kind and year, the name and what it is, with the project's
- * main picture beside them (on a phone, between the way back and the name), and the facts along the
- * bottom.
+ * main picture beside them (on a phone, between the way back and the name), and the facts below,
+ * all centred in the card under the nav.
  */
 function Opening({ project, item }: { project: Project; item: WorkItem }) {
   const { ready } = useShell();
@@ -110,13 +111,13 @@ function Opening({ project, item }: { project: Project; item: WorkItem }) {
       <Aurora bubbles={look === 'aero'} />
       <SiteHeader />
       <div className="project-hero-inner">
-        <Rise gate={ready} y={16} className="project-back-slot">
-          <Link className="project-back" href="/#work">
-            <ArrowIcon className="icon project-back-arrow" />
-            All work
-          </Link>
-        </Rise>
         <div className="project-words">
+          <Rise gate={ready} y={16} className="project-back-slot">
+            <Link className="project-back" href="/#work">
+              <ArrowIcon className="icon project-back-arrow" />
+              All work
+            </Link>
+          </Rise>
           <Rise gate={ready} delay={120} y={16}>
             <p className="project-kind">
               {item.kind} · {item.year}
@@ -172,21 +173,20 @@ const PIN = 6.5;
 
 /**
  * The project's main picture, in the opening card: its screenshot in a browser frame, or its
- * drawing. On a computer it leans back a little, like a screen on a desk, and toward the cursor.
+ * drawing. On a computer it leans back toward the words, like a screen on a desk, and with a mouse
+ * it turns to face the cursor wherever the cursor is on the screen (useLookAt, motion.cover).
  */
 function Cover({ project, item }: { project: Project; item: WorkItem }) {
-  const tilt = useTilt<HTMLDivElement>({ tilt: 4, follow: 6, lift: 1.015 });
+  const look = useLookAt<HTMLDivElement>(motion.cover);
   return (
-    <div ref={tilt} className="project-cover">
-      {project.screenshot ? (
-        <div className="shot-frame project-cover-frame">
+    <div className="project-cover">
+      <div ref={look} className={`shot-frame project-cover-frame${project.screenshot ? '' : ' shot-frame--art'}`}>
+        {project.screenshot ? (
           <BrowserFrame item={item} src={project.screenshot} alt={`${project.title}, the main screen`} preload sizes={COVER_SIZES} />
-        </div>
-      ) : (
-        <div className="shot-frame shot-frame--art project-cover-frame">
+        ) : (
           <ProjectArt kind={project.mockup ?? 'paper'} id={`cover-${project.id}`} title={`${project.title}, an illustration`} />
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

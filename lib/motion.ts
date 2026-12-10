@@ -23,6 +23,14 @@ export const motion = {
   /** project cards: a small tilt toward the cursor and a faint glare */
   card: { scaleOnHover: 1.03, rotateAmplitude: 7, glare: 0.12, shadow: 0.35, radius: 14 },
 
+  /**
+   * A project's main picture, in its opening: it turns to face the cursor wherever it is on the screen,
+   * up to `turn` degrees left or right and `nod` up or down (at a cursor half a screen away), drifting
+   * `drift` px toward it and catching up in about `follow` seconds. With no cursor on the page it rests
+   * at `rest` ([x, y] degrees): leaning back a little and toward the words, as project.css draws it.
+   */
+  cover: { turn: 15, nod: 9, drift: 10, follow: 0.9, rest: [4, -9] },
+
   /** the tools, drifting past */
   loop: { speed: 36, gap: 56, logoHeight: 34 },
 
