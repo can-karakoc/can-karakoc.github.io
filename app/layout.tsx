@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { GoogleAnalytics } from '@next/third-parties/google';
+import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 import { SmoothScroll } from '@/components/scroll/SmoothScroll';
 
@@ -93,6 +94,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           cz-shortcut-listen, for one), which would otherwise be reported as a hydration mismatch */}
       <body suppressHydrationWarning>
         <SmoothScroll>{children}</SmoothScroll>
+        {/* Vercel Web Analytics: page views and visitors, without cookies (switched on in the
+            Vercel project's Analytics tab) */}
+        <Analytics />
       </body>
       <GoogleAnalytics gaId={GA_ID} />
     </html>
